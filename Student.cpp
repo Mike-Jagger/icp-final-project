@@ -1,19 +1,7 @@
 #include "Student.h"
 #include <iostream>
 
-Student::Student(
-    std::string personID,
-    std::string firstName,
-    std::string lastName,
-    std::string email,
-    std::string phoneNumber,
-    std::string studentId,
-    int programmeId,
-    int admissionYear,
-    bool financialStatus
-)
-    : Person(personID, firstName, lastName, email, phoneNumber) {
-
+Student::Student(std::string personID, std::string firstName, std::string lastName, std::string email, std::string phoneNumber, std::string studentId, int programmeId, int admissionYear, bool financialStatus )    : Person(personID, firstName, lastName, email, phoneNumber) {
     this->studentId = studentId;
     this->programmeId = programmeId;
     this->admissionYear = admissionYear;
@@ -22,7 +10,7 @@ Student::Student(
 
 void Student::displayDetails() const {
 
-    std::cout << "\n========== STUDENT DETAILS ==========\n";
+    std::cout << "\nSTUDENT DETAILS \n";
 
     Person::displayDetails();
 
