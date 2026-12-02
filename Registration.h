@@ -1,5 +1,4 @@
-// File: src/models/Registration.h
-// Folder: src/models/
+
 
 #ifndef REGISTRATION_H
 #define REGISTRATION_H
@@ -12,7 +11,7 @@ private:
     std::string studentId;
     int offeringId;
     std::string registrationDate;
-    std::string status; // e.g., "ENROLLED", "DROPPED"
+    std::string status; //for status we are checking if the person is enrolled or not.
 
 public:
     Registration();
