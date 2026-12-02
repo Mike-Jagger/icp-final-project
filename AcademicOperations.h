@@ -1,5 +1,4 @@
-// File: src/services/AcademicOperations.h
-// Folder: src/services/
+
 
 #ifndef ACADEMIC_OPERATIONS_H
 #define ACADEMIC_OPERATIONS_H
@@ -39,7 +38,7 @@ private:
 public:
     AcademicOperations();
 
-    // Course management
+    // Course management: allows addition of course, adding prerequisite courses and listing the available courses
     bool addCourse(const Course& course);
     bool addPrerequisiteToCourse(const std::string& courseCode, const std::string& prereqCode);
     void listCourses() const;
