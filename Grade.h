@@ -1,5 +1,4 @@
-// File: src/models/Grade.h
-// Folder: src/models/
+
 
 #ifndef GRADE_H
 #define GRADE_H
