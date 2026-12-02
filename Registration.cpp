@@ -1,5 +1,4 @@
-// File: src/models/Registration.cpp
-// Folder: src/models/
+
 
 #include "Registration.h"
 #include <iostream>
@@ -41,9 +40,9 @@ bool Registration::dropCourse() {
 }
 
 void Registration::displayDetails() const {
-    std::cout << "Reg #" << registrationId
-              << " | Student: " << studentId
-              << " | Offering: " << offeringId
-              << " | Date: " << registrationDate
-              << " | Status: " << status << "\n";
+    std::cout << "Registration id " << registrationId
+              << "  Student: " << studentId
+              << "  Offering: " << offeringId
+              << "  Date: " << registrationDate
+              << "  Status: " << status << "\n";
 }
