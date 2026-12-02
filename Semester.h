@@ -1,5 +1,3 @@
-// File: src/models/Semester.h
-// Folder: src/models/
 
 #ifndef SEMESTER_H
 #define SEMESTER_H
