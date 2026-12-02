@@ -1,5 +1,4 @@
-// File: src/services/AcademicOperations.cpp
-// Folder: src/services/
+
 
 #include "AcademicOperations.h"
 #include <iostream>
