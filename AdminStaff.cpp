@@ -1,13 +1,8 @@
 #include "AdminStaff.h"
 #include <iostream>
 using namespace std;
-
-AdminStaff::AdminStaff(string id, string first, string last,
-                       string mail, string phone,
-                       string staffID, string department,
-                       string staffRole)
-    : Person(id, first, last, mail, phone) {
-
+//included outputs just for terminal sake.
+AdminStaff::AdminStaff(string id, string first, string last, string mail, string phone, string staffID, string department, string staffRole) : Person(id, first, last, mail, phone) {
     staffId = staffID;
     departmentId = department;
     role = staffRole;
@@ -19,7 +14,7 @@ void AdminStaff::manageRecords() const {
 }
 
 void AdminStaff::displayDetails() const {
-    cout << "\n===== ADMIN STAFF DETAILS =====\n";
+    cout << "\nADMIN STAFF DETAILS\n";
     cout << "Staff ID: " << staffId << endl;
     cout << "Name: " << getFullName() << endl;
     cout << "Department: " << departmentId << endl;
