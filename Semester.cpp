@@ -1,5 +1,4 @@
-// File: src/models/Semester.cpp
-// Folder: src/models/
+
 
 #include "Semester.h"
 #include <iostream>
@@ -32,8 +31,8 @@ bool Semester::isRegistrationOpen(const std::string& currentDate) const {
 }
 
 void Semester::displayDetails() const {
-    std::cout << "Semester #" << semesterId << ": " << name
+    std::cout << "Semester id" << semesterId << ": " << name
               << " (" << academicYear << ")"
-              << " | Reg Window: " << regOpenDate << " to " << regCloseDate
-              << " | Current: " << (isCurrent ? "Yes" : "No") << "\n";
+              << "  Registration Window: " << regOpenDate << " to " << regCloseDate
+              << "  Current: " << (isCurrent ? "Yes" : "No") << "\n";
 }
