@@ -3,10 +3,11 @@
 #ifndef ACADEMIC_OPERATIONS_H
 #define ACADEMIC_OPERATIONS_H
 
-#include "../models/Course.h"
-#include "../models/Semester.h"
-#include "../models/Registration.h"
-#include "../models/Grade.h"
+#include "Course.h"
+#include "Semester.h"
+#include "Registration.h"
+#include "Grade.h"
+
 #include <string>
 #include <vector>
 
