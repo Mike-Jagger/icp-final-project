@@ -18,6 +18,32 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AcademicOperations.h" />
+    <ClInclude Include="AdminStaff.h" />
+    <ClInclude Include="Course.h" />
+    <ClInclude Include="Department.h" />
+    <ClInclude Include="Faculty.h" />
+    <ClInclude Include="Grade.h" />
+    <ClInclude Include="Person.h" />
+    <ClInclude Include="Programme.h" />
+    <ClInclude Include="Registration.h" />
+    <ClInclude Include="Semester.h" />
+    <ClInclude Include="Student.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="AcademicOperations.cpp" />
+    <ClCompile Include="AdminStaff.cpp" />
+    <ClCompile Include="Course.cpp" />
+    <ClCompile Include="Department.cpp" />
+    <ClCompile Include="Faculty.cpp" />
+    <ClCompile Include="Grade.cpp" />
+    <ClCompile Include="Person.cpp" />
+    <ClCompile Include="Programme.cpp" />
+    <ClCompile Include="Registration.cpp" />
+    <ClCompile Include="Semester.cpp" />
+    <ClCompile Include="Student.cpp" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <ProjectGuid>{085F4375-86F9-DF2F-11D9-6FFFF39FD25C}</ProjectGuid>
@@ -108,6 +134,8 @@
     </ClCompile>
     <Link>
       <AdditionalDependencies />
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>main</EntryPointSymbol>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
