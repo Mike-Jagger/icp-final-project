@@ -1,6 +1,7 @@
 #pragma once
 // One bill charged to a student. UML class: Fee.
 // amountPaid = SUM of the payment rows for this fee, so payments are the source of truth.
+// TODO: Extending later to have a bill for each semester, rather than a single bill for the entire program.
 #include <string>
 #include <vector>
 
