@@ -20,29 +20,45 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AcademicOperations.h" />
+    <ClInclude Include="AcademicService.h" />
+    <ClInclude Include="AcademicStanding.h" />
     <ClInclude Include="AdminStaff.h" />
     <ClInclude Include="Course.h" />
+    <ClInclude Include="Db.h" />
     <ClInclude Include="Department.h" />
     <ClInclude Include="Faculty.h" />
+    <ClInclude Include="Fee.h" />
     <ClInclude Include="Grade.h" />
+    <ClInclude Include="Interop.h" />
     <ClInclude Include="Person.h" />
     <ClInclude Include="Programme.h" />
     <ClInclude Include="Registration.h" />
     <ClInclude Include="Semester.h" />
     <ClInclude Include="Student.h" />
+    <ClInclude Include="User.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AcademicOperations.cpp" />
+    <ClCompile Include="AcademicStanding.cpp" />
     <ClCompile Include="AdminStaff.cpp" />
     <ClCompile Include="Course.cpp" />
     <ClCompile Include="Department.cpp" />
     <ClCompile Include="Faculty.cpp" />
+    <ClCompile Include="Fee.cpp" />
     <ClCompile Include="Grade.cpp" />
     <ClCompile Include="Person.cpp" />
     <ClCompile Include="Programme.cpp" />
     <ClCompile Include="Registration.cpp" />
     <ClCompile Include="Semester.cpp" />
     <ClCompile Include="Student.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="MySql.Data">
+      <HintPath>..\..\references\mysql.data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Windows" />
+    <Reference Include="System.Windows.Forms" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
