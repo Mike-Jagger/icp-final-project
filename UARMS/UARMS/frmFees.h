@@ -1,4 +1,5 @@
 #pragma once
+#include "AcademicService.h"
 
 namespace UARMS {
 
@@ -9,18 +10,25 @@ namespace UARMS {
 	using namespace System::Data;
 	using namespace System::Drawing;
 
+	using namespace MySql::Data::MySqlClient;
+
 	/// <summary>
 	/// Summary for frmFees
 	/// </summary>
 	public ref class frmFees : public System::Windows::Forms::Form
 	{
 	public:
-		frmFees(void)
+		frmFees(User^ user)
 		{
 			InitializeComponent();
 			//
 			//TODO: Add the constructor code here
 			//
+			currentUser = user;
+			selectedFeeId = 0;
+			selectedPaymentId = 0;
+			loading = false;
+			SetupForm();
 		}
 
 	protected:
@@ -85,6 +93,120 @@ namespace UARMS {
 		System::ComponentModel::Container ^components;
 
 #pragma region Windows Form Designer generated code
+		User^ currentUser;
+		int selectedFeeId;
+		int selectedPaymentId;
+	private: System::Windows::Forms::ComboBox^ cboSemester;
+
+	private: System::Windows::Forms::Label^ lblSemester;
+		   bool loading;   // true while ComboBoxes are being filled, so their events are ignored
+
+		void ShowError(Exception^ ex) {
+			MessageBox::Show(ex->Message, "Database Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		}
+
+		void Warn(String^ message) {
+			MessageBox::Show(message, "Fees and Payments", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+		}
+
+		void SetupForm() {
+			// Only admin staff may create, change or delete fees and payments.
+			bool isAdmin = currentUser->IsAdmin();
+			grpFee->Visible = isAdmin;
+			grpPayment->Visible = isAdmin;
+			cboStudent->Enabled = isAdmin;
+			if (currentUser->IsStudent()) this->Text = "My Fees and Financial Clearance";
+
+			cboMethod->Items->Clear();
+			cboMethod->Items->Add("Cash");
+			cboMethod->Items->Add("Mobile Money");
+			cboMethod->Items->Add("Bank Transfer");
+			cboMethod->Items->Add("Card");
+			cboMethod->SelectedIndex = 0;
+
+			try {
+				loading = true;
+				BindCombo(cboSemester, Db::GetTable(
+					"SELECT semesterId, CONCAT(name, ' ', academicYear) AS label FROM semester ORDER BY startDate DESC"),
+					"label", "semesterId");
+				BindCombo(cboStudent, GetStudentList(currentUser), "label", "studentId");
+				loading = false;
+				LoadFees();
+			}
+			catch (Exception^ ex) {
+				loading = false;
+				ShowError(ex);
+			}
+		}
+
+		String^ SelectedStudentId() {
+			if (cboStudent->SelectedValue == nullptr) return "";
+			return cboStudent->SelectedValue->ToString();
+		}
+
+		// Fills the fees grid and works out balance + clearance with the Fee class.
+		void LoadFees() {
+			selectedFeeId = 0;
+			selectedPaymentId = 0;
+			dgvPayments->DataSource = nullptr;
+			String^ studentId = SelectedStudentId();
+			if (studentId->Length == 0) return;
+
+			MySqlCommand^ cmd = gcnew MySqlCommand(
+				"SELECT v.feeId AS FeeID, CONCAT(s.name, ' ', s.academicYear) AS Semester, "
+				"v.description AS Description, v.amountDue AS AmountDue, v.amountPaid AS AmountPaid, "
+				"v.balance AS Balance, v.paymentStatus AS Status, v.semesterId AS SemesterID "
+				"FROM v_fee_status v JOIN semester s ON s.semesterId = v.semesterId "
+				"WHERE v.studentId = @id ORDER BY s.startDate DESC");
+			cmd->Parameters->AddWithValue("@id", studentId);
+			DataTable^ dt = Db::GetTable(cmd);
+			dgvFees->DataSource = dt;
+			if (dgvFees->Columns->Contains("SemesterID")) dgvFees->Columns["SemesterID"]->Visible = false;
+
+			// UML Fee: calculateBalance() and checkClearance()
+			std::vector<Fee> fees;
+			for each (DataRow ^ row in dt->Rows) {
+				fees.push_back(Fee(Convert::ToInt32(row["FeeID"]), ToStd(studentId),
+					Convert::ToDouble(row["AmountDue"]), Convert::ToDouble(row["AmountPaid"])));
+			}
+			lblBalance->Text = "Outstanding balance: GHS " + Money(Fee::totalBalance(fees));
+			if (Fee::isStudentCleared(fees)) {
+				lblClearance->Text = "Financial clearance: CLEARED";
+				lblClearance->ForeColor = Color::Green;
+			}
+			else {
+				lblClearance->Text = "Financial clearance: NOT CLEARED (course registration is blocked)";
+				lblClearance->ForeColor = Color::Red;
+			}
+
+			txtDescription->Clear();
+			txtAmountDue->Clear();
+			txtAmountPaid->Clear();
+			txtReceipt->Clear();
+		}
+
+		void LoadPayments() {
+			selectedPaymentId = 0;
+			MySqlCommand^ cmd = gcnew MySqlCommand(
+				"SELECT paymentId AS PaymentID, paymentDate AS PaidOn, amountPaid AS Amount, "
+				"method AS Method, receiptNo AS ReceiptNo, recordedBy AS RecordedBy "
+				"FROM payment WHERE feeId = @fee ORDER BY paymentDate DESC");
+			cmd->Parameters->AddWithValue("@fee", selectedFeeId);
+			dgvPayments->DataSource = Db::GetTable(cmd);
+		}
+
+		// Reads the current due/paid of one fee into a Fee object.
+		Fee LoadFee(int feeId) {
+			MySqlCommand^ cmd = gcnew MySqlCommand(
+				"SELECT studentId, amountDue, amountPaid FROM v_fee_status WHERE feeId = @fee");
+			cmd->Parameters->AddWithValue("@fee", feeId);
+			DataTable^ dt = Db::GetTable(cmd);
+			if (dt->Rows->Count == 0) return Fee();
+			DataRow^ row = dt->Rows[0];
+			return Fee(feeId, ToStd(row["studentId"]->ToString()),
+				Convert::ToDouble(row["amountDue"]), Convert::ToDouble(row["amountPaid"]));
+		}
+
 		/// <summary>
 		/// Required method for Designer support - do not modify
 		/// the contents of this method with the code editor.
@@ -115,6 +237,8 @@ namespace UARMS {
 			this->lblAmountPaid = (gcnew System::Windows::Forms::Label());
 			this->dgvPayments = (gcnew System::Windows::Forms::DataGridView());
 			this->btnClose = (gcnew System::Windows::Forms::Button());
+			this->lblSemester = (gcnew System::Windows::Forms::Label());
+			this->cboSemester = (gcnew System::Windows::Forms::ComboBox());
 			this->grpFee->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvFees))->BeginInit();
 			this->grpPayment->SuspendLayout();
@@ -166,6 +290,8 @@ namespace UARMS {
 			// 
 			// grpFee
 			// 
+			this->grpFee->Controls->Add(this->cboSemester);
+			this->grpFee->Controls->Add(this->lblSemester);
 			this->grpFee->Controls->Add(this->btnDeleteFee);
 			this->grpFee->Controls->Add(this->btnUpdateFee);
 			this->grpFee->Controls->Add(this->btnAddFee);
@@ -220,7 +346,7 @@ namespace UARMS {
 			// 
 			this->txtAmountDue->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtAmountDue->Location = System::Drawing::Point(198, 77);
+			this->txtAmountDue->Location = System::Drawing::Point(198, 107);
 			this->txtAmountDue->Name = L"txtAmountDue";
 			this->txtAmountDue->Size = System::Drawing::Size(230, 30);
 			this->txtAmountDue->TabIndex = 8;
@@ -230,7 +356,7 @@ namespace UARMS {
 			this->lblAmountDue->AutoSize = true;
 			this->lblAmountDue->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblAmountDue->Location = System::Drawing::Point(6, 77);
+			this->lblAmountDue->Location = System::Drawing::Point(6, 107);
 			this->lblAmountDue->Name = L"lblAmountDue";
 			this->lblAmountDue->Size = System::Drawing::Size(186, 25);
 			this->lblAmountDue->TabIndex = 7;
@@ -240,7 +366,7 @@ namespace UARMS {
 			// 
 			this->txtDescription->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtDescription->Location = System::Drawing::Point(128, 32);
+			this->txtDescription->Location = System::Drawing::Point(128, 68);
 			this->txtDescription->Name = L"txtDescription";
 			this->txtDescription->Size = System::Drawing::Size(300, 30);
 			this->txtDescription->TabIndex = 6;
@@ -250,7 +376,7 @@ namespace UARMS {
 			this->lblDescription->AutoSize = true;
 			this->lblDescription->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblDescription->Location = System::Drawing::Point(7, 32);
+			this->lblDescription->Location = System::Drawing::Point(7, 68);
 			this->lblDescription->Name = L"lblDescription";
 			this->lblDescription->Size = System::Drawing::Size(115, 25);
 			this->lblDescription->TabIndex = 5;
@@ -405,6 +531,26 @@ namespace UARMS {
 			this->btnClose->Text = L"Close";
 			this->btnClose->UseVisualStyleBackColor = true;
 			this->btnClose->Click += gcnew System::EventHandler(this, &frmFees::btnClose_Click);
+			// 
+			// lblSemester
+			// 
+			this->lblSemester->AutoSize = true;
+			this->lblSemester->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->lblSemester->Location = System::Drawing::Point(6, 38);
+			this->lblSemester->Name = L"lblSemester";
+			this->lblSemester->Size = System::Drawing::Size(102, 25);
+			this->lblSemester->TabIndex = 12;
+			this->lblSemester->Text = L"Semester:";
+			// 
+			// cboSemester
+			// 
+			this->cboSemester->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+			this->cboSemester->FormattingEnabled = true;
+			this->cboSemester->Location = System::Drawing::Point(128, 38);
+			this->cboSemester->Name = L"cboSemester";
+			this->cboSemester->Size = System::Drawing::Size(268, 24);
+			this->cboSemester->TabIndex = 14;
 			// 
 			// frmFees
 			// 
