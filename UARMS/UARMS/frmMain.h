@@ -1,6 +1,7 @@
 #pragma once
 #include "User.h"
 #include "frmFees.h"
+#include "frmRegistration.h"
 
 namespace UARMS {
 
@@ -134,6 +135,7 @@ namespace UARMS {
 			this->mnuMyCourses->Name = L"mnuMyCourses";
 			this->mnuMyCourses->Size = System::Drawing::Size(257, 26);
 			this->mnuMyCourses->Text = L"Register or Drop Courses";
+			this->mnuMyCourses->Click += gcnew System::EventHandler(this, &frmMain::mnuMyCourses_Click);
 			// 
 			// mnuMyFees
 			// 
@@ -189,6 +191,7 @@ namespace UARMS {
 			this->mnuRegistration->Name = L"mnuRegistration";
 			this->mnuRegistration->Size = System::Drawing::Size(276, 26);
 			this->mnuRegistration->Text = L"Student Course Registration";
+			this->mnuRegistration->Click += gcnew System::EventHandler(this, &frmMain::mnuRegistration_Click);
 			// 
 			// mnuStanding
 			// 
@@ -261,6 +264,14 @@ private: System::Void mnuFees_Click(System::Object^ sender, System::EventArgs^ e
 }
 private: System::Void mnuMyFees_Click(System::Object^ sender, System::EventArgs^ e) {
 	frmFees^ frm = gcnew frmFees(currentUser);
+	frm->ShowDialog();
+}
+private: System::Void mnuMyCourses_Click(System::Object^ sender, System::EventArgs^ e) {
+	frmRegistration^ frm = gcnew frmRegistration(currentUser);
+	frm->ShowDialog();
+}
+private: System::Void mnuRegistration_Click(System::Object^ sender, System::EventArgs^ e) {
+	frmRegistration^ frm = gcnew frmRegistration(currentUser);
 	frm->ShowDialog();
 }
 };
