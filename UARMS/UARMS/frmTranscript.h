@@ -234,6 +234,7 @@ namespace UARMS {
 			this->btnGenerate->TabIndex = 2;
 			this->btnGenerate->Text = L"Generate Transcript";
 			this->btnGenerate->UseVisualStyleBackColor = true;
+			this->btnGenerate->Click += gcnew System::EventHandler(this, &frmTranscript::btnGenerate_Click);
 			// 
 			// txtTranscript
 			// 
@@ -259,7 +260,7 @@ namespace UARMS {
 			this->btnSave->TabIndex = 4;
 			this->btnSave->Text = L"Save as .txt";
 			this->btnSave->UseVisualStyleBackColor = true;
-			this->btnSave->Click += gcnew System::EventHandler(this, &frmTranscript::button1_Click);
+			this->btnSave->Click += gcnew System::EventHandler(this, &frmTranscript::btnSave_Click);
 			// 
 			// btnPrint
 			// 
@@ -271,6 +272,7 @@ namespace UARMS {
 			this->btnPrint->TabIndex = 5;
 			this->btnPrint->Text = L"Print / Save as PDF";
 			this->btnPrint->UseVisualStyleBackColor = true;
+			this->btnPrint->Click += gcnew System::EventHandler(this, &frmTranscript::btnPrint_Click);
 			// 
 			// btnClose
 			// 
@@ -282,6 +284,7 @@ namespace UARMS {
 			this->btnClose->TabIndex = 6;
 			this->btnClose->Text = L"Close";
 			this->btnClose->UseVisualStyleBackColor = true;
+			this->btnClose->Click += gcnew System::EventHandler(this, &frmTranscript::btnClose_Click);
 			// 
 			// frmTranscript
 			// 
@@ -306,5 +309,38 @@ namespace UARMS {
 #pragma endregion
 	private: System::Void txtTranscript_TextChanged(System::Object^ sender, System::EventArgs^ e) {}
 private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {}
+private: System::Void btnGenerate_Click(System::Object^ sender, System::EventArgs^ e) {
+	String^ studentId = SelectedStudentId();
+	if (studentId->Length == 0) { MessageBox::Show("Choose a student."); return; }
+	try { txtTranscript->Text = BuildTranscript(studentId); }
+	catch (Exception^ ex) { ShowError(ex); }
+}
+private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
+	if (txtTranscript->TextLength == 0) { MessageBox::Show("Generate a transcript first."); return; }
+	SaveFileDialog^ dlg = gcnew SaveFileDialog();
+	dlg->Filter = "Text file (*.txt)|*.txt";
+	dlg->FileName = "Transcript_" + SelectedStudentId() + ".txt";
+	if (dlg->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+		System::IO::File::WriteAllText(dlg->FileName, txtTranscript->Text);
+		MessageBox::Show("Saved to " + dlg->FileName);
+	}
+}
+private: System::Void btnPrint_Click(System::Object^ sender, System::EventArgs^ e) {
+	if (txtTranscript->TextLength == 0) { MessageBox::Show("Generate a transcript first."); return; }
+	printLines = txtTranscript->Lines;
+	printIndex = 0;
+	System::Drawing::Printing::PrintDocument^ doc = gcnew System::Drawing::Printing::PrintDocument();
+	doc->DocumentName = "Transcript " + SelectedStudentId();
+	doc->PrintPage += gcnew System::Drawing::Printing::PrintPageEventHandler(this, &frmTranscript::PrintTranscriptPage);
+	PrintDialog^ dlg = gcnew PrintDialog();
+	dlg->Document = doc;
+	dlg->UseEXDialog = true;
+	if (dlg->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+		doc->Print();
+	}
+}
+private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
+	this->Close();
+}
 };
 }
