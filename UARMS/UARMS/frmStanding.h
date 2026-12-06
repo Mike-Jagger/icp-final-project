@@ -263,6 +263,7 @@ namespace UARMS {
 			this->btnCalculate->TabIndex = 4;
 			this->btnCalculate->Text = L"Calculate for Student";
 			this->btnCalculate->UseVisualStyleBackColor = true;
+			this->btnCalculate->Click += gcnew System::EventHandler(this, &frmStanding::btnCalculate_Click);
 			// 
 			// btnCalculateAll
 			// 
@@ -274,6 +275,7 @@ namespace UARMS {
 			this->btnCalculateAll->TabIndex = 5;
 			this->btnCalculateAll->Text = L"Calculate for All Students";
 			this->btnCalculateAll->UseVisualStyleBackColor = true;
+			this->btnCalculateAll->Click += gcnew System::EventHandler(this, &frmStanding::btnCalculateAll_Click);
 			// 
 			// txtResult
 			// 
@@ -343,6 +345,7 @@ namespace UARMS {
 			this->btnClose->TabIndex = 11;
 			this->btnClose->Text = L"Close";
 			this->btnClose->UseVisualStyleBackColor = true;
+			this->btnClose->Click += gcnew System::EventHandler(this, &frmStanding::btnClose_Click);
 			// 
 			// frmStanding
 			// 
@@ -372,6 +375,53 @@ namespace UARMS {
 
 		}
 #pragma endregion
-	private: System::Void btnShowReport_Click(System::Object^ sender, System::EventArgs^ e) {}
+	private: System::Void btnShowReport_Click(System::Object^ sender, System::EventArgs^ e) {
+		try { ShowReport(); }
+		catch (Exception^ ex) { ShowError(ex); }
+	}
+private: System::Void btnCalculate_Click(System::Object^ sender, System::EventArgs^ e) {
+	String^ studentId = SelectedStudentId();
+	if (studentId->Length == 0 || cboSemester->SelectedValue == nullptr) {
+		MessageBox::Show("Choose a student and a semester.");
+		return;
+	}
+	int semesterId = Convert::ToInt32(cboSemester->SelectedValue);
+	try {
+		StandingRules rules = LoadStandingRules();
+		bool save = currentUser->IsAdmin();   // only admin staff record official standing
+		String^ summary = CalculateFor(studentId, semesterId, SemesterStart(semesterId), rules, save);
+		if (summary == nullptr) {
+			txtResult->Text = "No graded courses for this student in the selected semester.";
+			return;
+		}
+		txtResult->Text = summary + (save ? gcnew String("\r\nSaved.") : gcnew String("\r\n(Preview only - admin staff record official standing.)"));
+		ShowReport();
+	}
+	catch (Exception^ ex) { ShowError(ex); }
+}
+private: System::Void btnCalculateAll_Click(System::Object^ sender, System::EventArgs^ e) {
+	if (cboSemester->SelectedValue == nullptr) return;
+	int semesterId = Convert::ToInt32(cboSemester->SelectedValue);
+	try {
+		StandingRules rules = LoadStandingRules();
+		DateTime start = SemesterStart(semesterId);
+		MySqlCommand^ cmd = gcnew MySqlCommand(
+			"SELECT DISTINCT r.studentId FROM registration r "
+			"JOIN course_offering o ON o.offeringId = r.offeringId "
+			"JOIN grade g ON g.registrationId = r.registrationId "
+			"WHERE o.semesterId = @sem AND r.status <> 'DROPPED'");
+		cmd->Parameters->AddWithValue("@sem", semesterId);
+		int count = 0;
+		for each (DataRow ^ row in Db::GetTable(cmd)->Rows) {
+			if (CalculateFor(row["studentId"]->ToString(), semesterId, start, rules, true) != nullptr) count++;
+		}
+		txtResult->Text = String::Format("Standing calculated and saved for {0} student(s).", count);
+		ShowReport();
+	}
+	catch (Exception^ ex) { ShowError(ex); }
+}
+private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
+	this->Close();
+}
 };
 }
