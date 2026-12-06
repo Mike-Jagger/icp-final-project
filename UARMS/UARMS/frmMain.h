@@ -2,6 +2,7 @@
 #include "User.h"
 #include "frmFees.h"
 #include "frmRegistration.h"
+#include "frmStanding.h"
 
 namespace UARMS {
 
@@ -149,6 +150,7 @@ namespace UARMS {
 			this->mnuMyStanding->Name = L"mnuMyStanding";
 			this->mnuMyStanding->Size = System::Drawing::Size(257, 26);
 			this->mnuMyStanding->Text = L"My Academic Standing";
+			this->mnuMyStanding->Click += gcnew System::EventHandler(this, &frmMain::mnuMyStanding_Click);
 			// 
 			// mnuMyTranscript
 			// 
@@ -168,6 +170,7 @@ namespace UARMS {
 			this->mnuFacultyStanding->Name = L"mnuFacultyStanding";
 			this->mnuFacultyStanding->Size = System::Drawing::Size(270, 26);
 			this->mnuFacultyStanding->Text = L"Academic Standing Report";
+			this->mnuFacultyStanding->Click += gcnew System::EventHandler(this, &frmMain::mnuFacultyStanding_Click);
 			// 
 			// mnuAdministration
 			// 
@@ -198,6 +201,7 @@ namespace UARMS {
 			this->mnuStanding->Name = L"mnuStanding";
 			this->mnuStanding->Size = System::Drawing::Size(276, 26);
 			this->mnuStanding->Text = L"Academic Standing";
+			this->mnuStanding->Click += gcnew System::EventHandler(this, &frmMain::mnuStanding_Click);
 			// 
 			// mnuReports
 			// 
@@ -272,6 +276,17 @@ private: System::Void mnuMyCourses_Click(System::Object^ sender, System::EventAr
 }
 private: System::Void mnuRegistration_Click(System::Object^ sender, System::EventArgs^ e) {
 	frmRegistration^ frm = gcnew frmRegistration(currentUser);
+	frm->ShowDialog();
+}
+private: System::Void mnuMyStanding_Click(System::Object^ sender, System::EventArgs^ e) {
+	
+}
+private: System::Void mnuFacultyStanding_Click(System::Object^ sender, System::EventArgs^ e) {
+	frmStanding^ frm = gcnew frmStanding(currentUser);
+	frm->ShowDialog();
+}
+private: System::Void mnuStanding_Click(System::Object^ sender, System::EventArgs^ e) {
+	frmStanding^ frm = gcnew frmStanding(currentUser);
 	frm->ShowDialog();
 }
 };
