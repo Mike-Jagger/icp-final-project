@@ -54,6 +54,7 @@
     <ClCompile Include="frmLogin.cpp" />
     <ClCompile Include="frmMain.cpp" />
     <ClCompile Include="Grade.cpp" />
+    <ClCompile Include="mainProgram.cpp" />
     <ClCompile Include="Person.cpp" />
     <ClCompile Include="Programme.cpp" />
     <ClCompile Include="Registration.cpp" />
@@ -74,6 +75,9 @@
   <ItemGroup>
     <EmbeddedResource Include="frmLogin.resx">
       <DependentUpon>frmLogin.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMain.resx">
+      <DependentUpon>frmMain.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup Label="Globals">
