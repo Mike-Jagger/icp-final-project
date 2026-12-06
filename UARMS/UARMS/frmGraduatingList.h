@@ -264,6 +264,7 @@ namespace UARMS {
 			this->btnGenerate->TabIndex = 3;
 			this->btnGenerate->Text = L"Generate List";
 			this->btnGenerate->UseVisualStyleBackColor = true;
+			this->btnGenerate->Click += gcnew System::EventHandler(this, &frmGraduatingList::btnGenerate_Click);
 			// 
 			// lblSummary
 			// 
@@ -300,6 +301,7 @@ namespace UARMS {
 			this->btnExport->TabIndex = 6;
 			this->btnExport->Text = L"Export to CSV (Excel)";
 			this->btnExport->UseVisualStyleBackColor = true;
+			this->btnExport->Click += gcnew System::EventHandler(this, &frmGraduatingList::btnExport_Click);
 			// 
 			// btnClose
 			// 
@@ -311,6 +313,7 @@ namespace UARMS {
 			this->btnClose->TabIndex = 7;
 			this->btnClose->Text = L"Close";
 			this->btnClose->UseVisualStyleBackColor = true;
+			this->btnClose->Click += gcnew System::EventHandler(this, &frmGraduatingList::btnClose_Click);
 			// 
 			// frmGraduatingList
 			// 
@@ -337,5 +340,33 @@ namespace UARMS {
 		}
 #pragma endregion
 	private: System::Void frmGraduatingList_Load(System::Object^ sender, System::EventArgs^ e) {}
+private: System::Void btnGenerate_Click(System::Object^ sender, System::EventArgs^ e) {
+	if (cboProgramme->SelectedValue == nullptr) return;
+	try { Generate(); }
+	catch (Exception^ ex) { ShowError(ex); }
+}
+private: System::Void btnExport_Click(System::Object^ sender, System::EventArgs^ e) {
+	if (lastResult == nullptr || lastResult->Rows->Count == 0) { MessageBox::Show("Generate the list first."); return; }
+	SaveFileDialog^ dlg = gcnew SaveFileDialog();
+	dlg->Filter = "CSV file (*.csv)|*.csv";
+	dlg->FileName = "Graduating_List.csv";
+	if (dlg->ShowDialog() != System::Windows::Forms::DialogResult::OK) return;
+
+	System::Text::StringBuilder^ sb = gcnew System::Text::StringBuilder();
+	sb->AppendLine("StudentID,Name,Programme,CreditsEarned,CGPA,Class,Status");
+	for each (DataRowView ^ v in lastResult->DefaultView) {
+		sb->AppendLine(String::Format("{0},{1},{2},{3},{4:0.00},{5},{6}",
+			Csv(v["StudentID"]), Csv(v["Name"]), Csv(v["Programme"]), v["Credits"], v["CGPA"],
+			Csv(v["Class"]), Csv(v["Status"])));
+	}
+	try {
+		System::IO::File::WriteAllText(dlg->FileName, sb->ToString());
+		MessageBox::Show("Saved to " + dlg->FileName);
+	}
+	catch (Exception^ ex) { ShowError(ex); }
+}
+private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
+	this->Close();
+}
 };
 }
