@@ -63,6 +63,146 @@ namespace UARMS {
 		System::ComponentModel::Container ^components;
 
 #pragma region Windows Form Designer generated code
+
+		User^ currentUser;
+		DataTable^ lastResult;   // kept for Export
+
+		void ShowError(Exception^ ex) {
+			MessageBox::Show(ex->Message, "Database Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		}
+
+		void SetupForm() {
+			btnGenerate->Enabled = currentUser->IsAdmin();   // admin-only report
+			try {
+				DataTable^ programmes = Db::GetTable("SELECT programmeId, programmeName FROM programme ORDER BY programmeName");
+				DataRow^ all = programmes->NewRow();
+				all["programmeId"] = 0;
+				all["programmeName"] = gcnew String("All programmes");
+				programmes->Rows->InsertAt(all, 0);
+				BindCombo(cboProgramme, programmes, "programmeName", "programmeId");
+			}
+			catch (Exception^ ex) { ShowError(ex); }
+		}
+
+		// studentId -> row numbers of that student's rows in the table
+		Dictionary<String^, List<int>^>^ GroupRowsByStudent(DataTable^ dt) {
+			Dictionary<String^, List<int>^>^ groups = gcnew Dictionary<String^, List<int>^>();
+			for (int i = 0; i < dt->Rows->Count; i++) {
+				String^ studentId = dt->Rows[i]["studentId"]->ToString();
+				if (!groups->ContainsKey(studentId)) groups->Add(studentId, gcnew List<int>());
+				groups[studentId]->Add(i);
+			}
+			return groups;
+		}
+
+		MySqlCommand^ ProgrammeCommand(String^ sql, int programmeId) {
+			MySqlCommand^ cmd = gcnew MySqlCommand(sql);
+			cmd->Parameters->AddWithValue("@prog", programmeId);
+			return cmd;
+		}
+
+		void Generate() {
+			int programmeId = Convert::ToInt32(cboProgramme->SelectedValue);
+			StandingRules rules = LoadStandingRules();
+
+			// 1. Active students (with each programme's required credits)
+			DataTable^ students = Db::GetTable(ProgrammeCommand(
+				"SELECT s.studentId, CONCAT(p.firstName, ' ', p.lastName) AS name, pr.programmeName, pr.requiredCredits "
+				"FROM student s JOIN person p ON p.personId = s.personId "
+				"JOIN programme pr ON pr.programmeId = s.programmeId "
+				"WHERE s.status = 'ACTIVE' AND (@prog = 0 OR s.programmeId = @prog) ORDER BY s.studentId", programmeId));
+
+			// 2. All their graded courses, in one query
+			DataTable^ graded = Db::GetTable(ProgrammeCommand(
+				"SELECT r.studentId, c.creditHours, g.score FROM registration r "
+				"JOIN student s ON s.studentId = r.studentId "
+				"JOIN course_offering o ON o.offeringId = r.offeringId "
+				"JOIN course c ON c.courseCode = o.courseCode "
+				"JOIN grade g ON g.registrationId = r.registrationId "
+				"WHERE r.status <> 'DROPPED' AND s.status = 'ACTIVE' AND (@prog = 0 OR s.programmeId = @prog)", programmeId));
+
+			// 3. All their fees, in one query
+			DataTable^ fees = Db::GetTable(ProgrammeCommand(
+				"SELECT v.studentId, v.feeId, v.amountDue, v.amountPaid FROM v_fee_status v "
+				"JOIN student s ON s.studentId = v.studentId "
+				"WHERE s.status = 'ACTIVE' AND (@prog = 0 OR s.programmeId = @prog)", programmeId));
+
+			Dictionary<String^, List<int>^>^ gradedByStudent = GroupRowsByStudent(graded);
+			Dictionary<String^, List<int>^>^ feesByStudent = GroupRowsByStudent(fees);
+
+			DataTable^ result = gcnew DataTable();
+			result->Columns->Add("StudentID", String::typeid);
+			result->Columns->Add("Name", String::typeid);
+			result->Columns->Add("Programme", String::typeid);
+			result->Columns->Add("Credits", Int32::typeid);
+			result->Columns->Add("CGPA", Double::typeid);
+			result->Columns->Add("Class", String::typeid);
+			result->Columns->Add("Status", String::typeid);
+			result->Columns->Add("SortOrder", Int32::typeid);
+
+			int qualifiedCount = 0;
+			for each (DataRow ^ st in students->Rows) {
+				String^ studentId = st["studentId"]->ToString();
+
+				// Results -> AcademicStanding; fees -> Fee
+				std::vector<CourseResult> results;
+				if (gradedByStudent->ContainsKey(studentId)) {
+					for each (int i in gradedByStudent[studentId]) results.push_back(MakeResult(graded->Rows[i]));
+				}
+				std::vector<Fee> studentFees;
+				if (feesByStudent->ContainsKey(studentId)) {
+					for each (int i in feesByStudent[studentId]) {
+						DataRow^ f = fees->Rows[i];
+						studentFees.push_back(Fee(Convert::ToInt32(f["feeId"]), ToStd(studentId),
+							Convert::ToDouble(f["amountDue"]), Convert::ToDouble(f["amountPaid"])));
+					}
+				}
+
+				double cgpa = AcademicStanding::calculateGPA(results);
+				int earned = AcademicStanding::creditsEarned(results);
+				int requiredCredits = Convert::ToInt32(st["requiredCredits"]);
+
+				List<String^>^ reasons = gcnew List<String^>();
+				if (earned < requiredCredits) reasons->Add(String::Format("credits {0}/{1}", earned, requiredCredits));
+				if (results.empty() || cgpa < rules.graduationMinCgpa) reasons->Add("CGPA below minimum");
+				if (!Fee::isStudentCleared(studentFees)) reasons->Add("fees outstanding");
+
+				bool qualified = reasons->Count == 0;
+				if (qualified) qualifiedCount++;
+				if (!qualified && !chkShowAll->Checked) continue;
+
+				DataRow^ newRow = result->NewRow();
+				newRow["StudentID"] = studentId;
+				newRow["Name"] = st["name"];
+				newRow["Programme"] = st["programmeName"];
+				newRow["Credits"] = earned;
+				newRow["CGPA"] = Math::Round(cgpa, 2);
+				if (qualified) {
+					newRow["Class"] = ToNet(AcademicStanding::classifyDegree(cgpa, rules));
+					newRow["Status"] = gcnew String("Qualified");
+					newRow["SortOrder"] = 0;
+				}
+				else {
+					newRow["Class"] = gcnew String("-");
+					newRow["Status"] = "Not qualified: " + String::Join("; ", reasons->ToArray());
+					newRow["SortOrder"] = 1;
+				}
+				result->Rows->Add(newRow);
+			}
+
+			result->DefaultView->Sort = "SortOrder ASC, CGPA DESC";   // qualified first, best CGPA first
+			lastResult = result;
+			dgvList->DataSource = result->DefaultView;
+			if (dgvList->Columns->Contains("SortOrder")) dgvList->Columns["SortOrder"]->Visible = false;
+			if (dgvList->Columns->Contains("CGPA")) dgvList->Columns["CGPA"]->DefaultCellStyle->Format = "0.00";
+			lblSummary->Text = String::Format("{0} of {1} active student(s) qualify to graduate.",
+				qualifiedCount, students->Rows->Count);
+		}
+
+		String^ Csv(Object^ value) {
+			return "\"" + value->ToString()->Replace("\"", "\"\"") + "\"";
+		}
+
 		/// <summary>
 		/// Required method for Designer support - do not modify
 		/// the contents of this method with the code editor.
