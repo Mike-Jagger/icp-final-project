@@ -3,6 +3,7 @@
 #include "frmFees.h"
 #include "frmRegistration.h"
 #include "frmStanding.h"
+#include "frmTranscript.h"
 
 namespace UARMS {
 
@@ -157,6 +158,7 @@ namespace UARMS {
 			this->mnuMyTranscript->Name = L"mnuMyTranscript";
 			this->mnuMyTranscript->Size = System::Drawing::Size(257, 26);
 			this->mnuMyTranscript->Text = L"My Transcript";
+			this->mnuMyTranscript->Click += gcnew System::EventHandler(this, &frmMain::mnuMyTranscript_Click);
 			// 
 			// mnuFaculty
 			// 
@@ -216,13 +218,14 @@ namespace UARMS {
 			// mnuTranscripts
 			// 
 			this->mnuTranscripts->Name = L"mnuTranscripts";
-			this->mnuTranscripts->Size = System::Drawing::Size(192, 26);
+			this->mnuTranscripts->Size = System::Drawing::Size(224, 26);
 			this->mnuTranscripts->Text = L"Transcripts ";
+			this->mnuTranscripts->Click += gcnew System::EventHandler(this, &frmMain::mnuTranscripts_Click);
 			// 
 			// mnuGraduatingList
 			// 
 			this->mnuGraduatingList->Name = L"mnuGraduatingList";
-			this->mnuGraduatingList->Size = System::Drawing::Size(192, 26);
+			this->mnuGraduatingList->Size = System::Drawing::Size(224, 26);
 			this->mnuGraduatingList->Text = L"Graduating List";
 			// 
 			// mnuSystemSetup
@@ -287,6 +290,14 @@ private: System::Void mnuFacultyStanding_Click(System::Object^ sender, System::E
 }
 private: System::Void mnuStanding_Click(System::Object^ sender, System::EventArgs^ e) {
 	frmStanding^ frm = gcnew frmStanding(currentUser);
+	frm->ShowDialog();
+}
+private: System::Void mnuMyTranscript_Click(System::Object^ sender, System::EventArgs^ e) {
+	frmTranscript^ frm = gcnew frmTranscript(currentUser);
+	frm->ShowDialog();
+}
+private: System::Void mnuTranscripts_Click(System::Object^ sender, System::EventArgs^ e) {
+	frmTranscript^ frm = gcnew frmTranscript(currentUser);
 	frm->ShowDialog();
 }
 };
