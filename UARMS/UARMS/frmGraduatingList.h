@@ -1,4 +1,5 @@
 #pragma once
+#include "AcademicService.h"
 
 namespace UARMS {
 
@@ -9,18 +10,24 @@ namespace UARMS {
 	using namespace System::Data;
 	using namespace System::Drawing;
 
+	using namespace MySql::Data::MySqlClient;
+	using namespace System::Collections::Generic;
+
 	/// <summary>
 	/// Summary for frmGraduatingList
 	/// </summary>
 	public ref class frmGraduatingList : public System::Windows::Forms::Form
 	{
 	public:
-		frmGraduatingList(void)
+		frmGraduatingList(User^ user)
 		{
 			InitializeComponent();
 			//
 			//TODO: Add the constructor code here
 			//
+			currentUser = user;
+			lastResult = nullptr;
+			SetupForm();
 		}
 
 	protected:
@@ -182,11 +189,13 @@ namespace UARMS {
 			this->Name = L"frmGraduatingList";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterParent;
 			this->Text = L"Graduating List";
+			this->Load += gcnew System::EventHandler(this, &frmGraduatingList::frmGraduatingList_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvList))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
 		}
 #pragma endregion
-	};
+	private: System::Void frmGraduatingList_Load(System::Object^ sender, System::EventArgs^ e) {}
+};
 }
