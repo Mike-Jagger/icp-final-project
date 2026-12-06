@@ -81,6 +81,9 @@
     <ClInclude Include="frmStanding.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="frmTranscript.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AcademicOperations.cpp">
@@ -138,6 +141,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="frmStanding.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="frmTranscript.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
