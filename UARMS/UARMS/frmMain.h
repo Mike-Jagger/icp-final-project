@@ -4,6 +4,7 @@
 #include "frmRegistration.h"
 #include "frmStanding.h"
 #include "frmTranscript.h"
+#include "frmGraduatingList.h"
 
 namespace UARMS {
 
@@ -227,6 +228,7 @@ namespace UARMS {
 			this->mnuGraduatingList->Name = L"mnuGraduatingList";
 			this->mnuGraduatingList->Size = System::Drawing::Size(224, 26);
 			this->mnuGraduatingList->Text = L"Graduating List";
+			this->mnuGraduatingList->Click += gcnew System::EventHandler(this, &frmMain::mnuGraduatingList_Click);
 			// 
 			// mnuSystemSetup
 			// 
@@ -298,6 +300,10 @@ private: System::Void mnuMyTranscript_Click(System::Object^ sender, System::Even
 }
 private: System::Void mnuTranscripts_Click(System::Object^ sender, System::EventArgs^ e) {
 	frmTranscript^ frm = gcnew frmTranscript(currentUser);
+	frm->ShowDialog();
+}
+private: System::Void mnuGraduatingList_Click(System::Object^ sender, System::EventArgs^ e) {
+	frmGraduatingList^ frm = gcnew frmGraduatingList(currentUser);
 	frm->ShowDialog();
 }
 };
