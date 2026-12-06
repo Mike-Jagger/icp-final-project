@@ -1,5 +1,6 @@
 #pragma once
 #include "User.h"
+#include "frmFees.h"
 
 namespace UARMS {
 
@@ -139,6 +140,7 @@ namespace UARMS {
 			this->mnuMyFees->Name = L"mnuMyFees";
 			this->mnuMyFees->Size = System::Drawing::Size(257, 26);
 			this->mnuMyFees->Text = L"My Fees and Clearance";
+			this->mnuMyFees->Click += gcnew System::EventHandler(this, &frmMain::mnuMyFees_Click);
 			// 
 			// mnuMyStanding
 			// 
@@ -180,6 +182,7 @@ namespace UARMS {
 			this->mnuFees->Name = L"mnuFees";
 			this->mnuFees->Size = System::Drawing::Size(276, 26);
 			this->mnuFees->Text = L"Fees and Payments";
+			this->mnuFees->Click += gcnew System::EventHandler(this, &frmMain::mnuFees_Click);
 			// 
 			// mnuRegistration
 			// 
@@ -252,5 +255,13 @@ namespace UARMS {
 			e->Cancel = true;
 		}
 	}
+private: System::Void mnuFees_Click(System::Object^ sender, System::EventArgs^ e) {
+	frmFees^ frm = gcnew frmFees(currentUser);
+	frm->ShowDialog();
+}
+private: System::Void mnuMyFees_Click(System::Object^ sender, System::EventArgs^ e) {
+	frmFees^ frm = gcnew frmFees(currentUser);
+	frm->ShowDialog();
+}
 };
 }
