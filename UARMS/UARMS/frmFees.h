@@ -96,23 +96,23 @@ namespace UARMS {
 			this->lblClearance = (gcnew System::Windows::Forms::Label());
 			this->cboStudent = (gcnew System::Windows::Forms::ComboBox());
 			this->grpFee = (gcnew System::Windows::Forms::GroupBox());
-			this->lblDescription = (gcnew System::Windows::Forms::Label());
-			this->txtDescription = (gcnew System::Windows::Forms::TextBox());
-			this->lblAmountDue = (gcnew System::Windows::Forms::Label());
-			this->txtAmountDue = (gcnew System::Windows::Forms::TextBox());
-			this->btnAddFee = (gcnew System::Windows::Forms::Button());
-			this->btnUpdateFee = (gcnew System::Windows::Forms::Button());
 			this->btnDeleteFee = (gcnew System::Windows::Forms::Button());
+			this->btnUpdateFee = (gcnew System::Windows::Forms::Button());
+			this->btnAddFee = (gcnew System::Windows::Forms::Button());
+			this->txtAmountDue = (gcnew System::Windows::Forms::TextBox());
+			this->lblAmountDue = (gcnew System::Windows::Forms::Label());
+			this->txtDescription = (gcnew System::Windows::Forms::TextBox());
+			this->lblDescription = (gcnew System::Windows::Forms::Label());
 			this->dgvFees = (gcnew System::Windows::Forms::DataGridView());
 			this->grpPayment = (gcnew System::Windows::Forms::GroupBox());
+			this->btnDeletePayment = (gcnew System::Windows::Forms::Button());
+			this->txtReceipt = (gcnew System::Windows::Forms::TextBox());
+			this->lblReceipt = (gcnew System::Windows::Forms::Label());
+			this->cboMethod = (gcnew System::Windows::Forms::ComboBox());
 			this->btnRecordPayment = (gcnew System::Windows::Forms::Button());
 			this->lblMethod = (gcnew System::Windows::Forms::Label());
 			this->txtAmountPaid = (gcnew System::Windows::Forms::TextBox());
 			this->lblAmountPaid = (gcnew System::Windows::Forms::Label());
-			this->cboMethod = (gcnew System::Windows::Forms::ComboBox());
-			this->lblReceipt = (gcnew System::Windows::Forms::Label());
-			this->txtReceipt = (gcnew System::Windows::Forms::TextBox());
-			this->btnDeletePayment = (gcnew System::Windows::Forms::Button());
 			this->dgvPayments = (gcnew System::Windows::Forms::DataGridView());
 			this->btnClose = (gcnew System::Windows::Forms::Button());
 			this->grpFee->SuspendLayout();
@@ -162,6 +162,7 @@ namespace UARMS {
 			this->cboStudent->Name = L"cboStudent";
 			this->cboStudent->Size = System::Drawing::Size(403, 24);
 			this->cboStudent->TabIndex = 3;
+			this->cboStudent->SelectedIndexChanged += gcnew System::EventHandler(this, &frmFees::cboStudent_SelectedIndexChanged);
 			// 
 			// grpFee
 			// 
@@ -179,25 +180,50 @@ namespace UARMS {
 			this->grpFee->TabStop = false;
 			this->grpFee->Text = L"Fee (bill)";
 			// 
-			// lblDescription
+			// btnDeleteFee
 			// 
-			this->lblDescription->AutoSize = true;
-			this->lblDescription->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnDeleteFee->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblDescription->Location = System::Drawing::Point(7, 32);
-			this->lblDescription->Name = L"lblDescription";
-			this->lblDescription->Size = System::Drawing::Size(115, 25);
-			this->lblDescription->TabIndex = 5;
-			this->lblDescription->Text = L"Description:";
+			this->btnDeleteFee->Location = System::Drawing::Point(353, 152);
+			this->btnDeleteFee->Name = L"btnDeleteFee";
+			this->btnDeleteFee->Size = System::Drawing::Size(128, 36);
+			this->btnDeleteFee->TabIndex = 11;
+			this->btnDeleteFee->Text = L"Delete Fee";
+			this->btnDeleteFee->UseVisualStyleBackColor = true;
+			this->btnDeleteFee->Click += gcnew System::EventHandler(this, &frmFees::btnDeleteFee_Click);
 			// 
-			// txtDescription
+			// btnUpdateFee
 			// 
-			this->txtDescription->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnUpdateFee->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtDescription->Location = System::Drawing::Point(128, 32);
-			this->txtDescription->Name = L"txtDescription";
-			this->txtDescription->Size = System::Drawing::Size(300, 30);
-			this->txtDescription->TabIndex = 6;
+			this->btnUpdateFee->Location = System::Drawing::Point(164, 152);
+			this->btnUpdateFee->Name = L"btnUpdateFee";
+			this->btnUpdateFee->Size = System::Drawing::Size(148, 36);
+			this->btnUpdateFee->TabIndex = 10;
+			this->btnUpdateFee->Text = L"Update Fee";
+			this->btnUpdateFee->UseVisualStyleBackColor = true;
+			this->btnUpdateFee->Click += gcnew System::EventHandler(this, &frmFees::btnUpdateFee_Click);
+			// 
+			// btnAddFee
+			// 
+			this->btnAddFee->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->btnAddFee->Location = System::Drawing::Point(17, 152);
+			this->btnAddFee->Name = L"btnAddFee";
+			this->btnAddFee->Size = System::Drawing::Size(105, 36);
+			this->btnAddFee->TabIndex = 9;
+			this->btnAddFee->Text = L"Add Fee";
+			this->btnAddFee->UseVisualStyleBackColor = true;
+			this->btnAddFee->Click += gcnew System::EventHandler(this, &frmFees::btnAddFee_Click);
+			// 
+			// txtAmountDue
+			// 
+			this->txtAmountDue->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->txtAmountDue->Location = System::Drawing::Point(198, 77);
+			this->txtAmountDue->Name = L"txtAmountDue";
+			this->txtAmountDue->Size = System::Drawing::Size(230, 30);
+			this->txtAmountDue->TabIndex = 8;
 			// 
 			// lblAmountDue
 			// 
@@ -210,47 +236,25 @@ namespace UARMS {
 			this->lblAmountDue->TabIndex = 7;
 			this->lblAmountDue->Text = L"Amount due (GHS):";
 			// 
-			// txtAmountDue
+			// txtDescription
 			// 
-			this->txtAmountDue->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->txtDescription->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtAmountDue->Location = System::Drawing::Point(198, 77);
-			this->txtAmountDue->Name = L"txtAmountDue";
-			this->txtAmountDue->Size = System::Drawing::Size(230, 30);
-			this->txtAmountDue->TabIndex = 8;
+			this->txtDescription->Location = System::Drawing::Point(128, 32);
+			this->txtDescription->Name = L"txtDescription";
+			this->txtDescription->Size = System::Drawing::Size(300, 30);
+			this->txtDescription->TabIndex = 6;
 			// 
-			// btnAddFee
+			// lblDescription
 			// 
-			this->btnAddFee->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblDescription->AutoSize = true;
+			this->lblDescription->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnAddFee->Location = System::Drawing::Point(17, 152);
-			this->btnAddFee->Name = L"btnAddFee";
-			this->btnAddFee->Size = System::Drawing::Size(105, 36);
-			this->btnAddFee->TabIndex = 9;
-			this->btnAddFee->Text = L"Add Fee";
-			this->btnAddFee->UseVisualStyleBackColor = true;
-			// 
-			// btnUpdateFee
-			// 
-			this->btnUpdateFee->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->btnUpdateFee->Location = System::Drawing::Point(164, 152);
-			this->btnUpdateFee->Name = L"btnUpdateFee";
-			this->btnUpdateFee->Size = System::Drawing::Size(148, 36);
-			this->btnUpdateFee->TabIndex = 10;
-			this->btnUpdateFee->Text = L"Update Fee";
-			this->btnUpdateFee->UseVisualStyleBackColor = true;
-			// 
-			// btnDeleteFee
-			// 
-			this->btnDeleteFee->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->btnDeleteFee->Location = System::Drawing::Point(353, 152);
-			this->btnDeleteFee->Name = L"btnDeleteFee";
-			this->btnDeleteFee->Size = System::Drawing::Size(128, 36);
-			this->btnDeleteFee->TabIndex = 11;
-			this->btnDeleteFee->Text = L"Delete Fee";
-			this->btnDeleteFee->UseVisualStyleBackColor = true;
+			this->lblDescription->Location = System::Drawing::Point(7, 32);
+			this->lblDescription->Name = L"lblDescription";
+			this->lblDescription->Size = System::Drawing::Size(115, 25);
+			this->lblDescription->TabIndex = 5;
+			this->lblDescription->Text = L"Description:";
 			// 
 			// dgvFees
 			// 
@@ -267,6 +271,7 @@ namespace UARMS {
 			this->dgvFees->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
 			this->dgvFees->Size = System::Drawing::Size(837, 145);
 			this->dgvFees->TabIndex = 5;
+			this->dgvFees->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &frmFees::dgvFees_CellClick);
 			// 
 			// grpPayment
 			// 
@@ -285,6 +290,49 @@ namespace UARMS {
 			this->grpPayment->TabStop = false;
 			this->grpPayment->Text = L"Payment for the selected fee";
 			// 
+			// btnDeletePayment
+			// 
+			this->btnDeletePayment->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.8F, System::Drawing::FontStyle::Regular,
+				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
+			this->btnDeletePayment->Location = System::Drawing::Point(200, 174);
+			this->btnDeletePayment->Name = L"btnDeletePayment";
+			this->btnDeletePayment->Size = System::Drawing::Size(163, 36);
+			this->btnDeletePayment->TabIndex = 15;
+			this->btnDeletePayment->Text = L"Delete Payment";
+			this->btnDeletePayment->UseVisualStyleBackColor = true;
+			this->btnDeletePayment->Click += gcnew System::EventHandler(this, &frmFees::btnDeletePayment_Click);
+			// 
+			// txtReceipt
+			// 
+			this->txtReceipt->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->txtReceipt->Location = System::Drawing::Point(126, 124);
+			this->txtReceipt->Name = L"txtReceipt";
+			this->txtReceipt->Size = System::Drawing::Size(228, 30);
+			this->txtReceipt->TabIndex = 14;
+			// 
+			// lblReceipt
+			// 
+			this->lblReceipt->AutoSize = true;
+			this->lblReceipt->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->lblReceipt->Location = System::Drawing::Point(7, 124);
+			this->lblReceipt->Name = L"lblReceipt";
+			this->lblReceipt->Size = System::Drawing::Size(113, 25);
+			this->lblReceipt->TabIndex = 13;
+			this->lblReceipt->Text = L"Receipt No:";
+			// 
+			// cboMethod
+			// 
+			this->cboMethod->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+			this->cboMethod->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->cboMethod->FormattingEnabled = true;
+			this->cboMethod->Location = System::Drawing::Point(97, 77);
+			this->cboMethod->Name = L"cboMethod";
+			this->cboMethod->Size = System::Drawing::Size(275, 33);
+			this->cboMethod->TabIndex = 12;
+			// 
 			// btnRecordPayment
 			// 
 			this->btnRecordPayment->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.8F, System::Drawing::FontStyle::Regular,
@@ -295,6 +343,7 @@ namespace UARMS {
 			this->btnRecordPayment->TabIndex = 9;
 			this->btnRecordPayment->Text = L"Record Payment";
 			this->btnRecordPayment->UseVisualStyleBackColor = true;
+			this->btnRecordPayment->Click += gcnew System::EventHandler(this, &frmFees::btnRecordPayment_Click);
 			// 
 			// lblMethod
 			// 
@@ -328,48 +377,6 @@ namespace UARMS {
 			this->lblAmountPaid->TabIndex = 5;
 			this->lblAmountPaid->Text = L"Amount paid (GHS):";
 			// 
-			// cboMethod
-			// 
-			this->cboMethod->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
-			this->cboMethod->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->cboMethod->FormattingEnabled = true;
-			this->cboMethod->Location = System::Drawing::Point(97, 77);
-			this->cboMethod->Name = L"cboMethod";
-			this->cboMethod->Size = System::Drawing::Size(275, 33);
-			this->cboMethod->TabIndex = 12;
-			// 
-			// lblReceipt
-			// 
-			this->lblReceipt->AutoSize = true;
-			this->lblReceipt->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->lblReceipt->Location = System::Drawing::Point(7, 124);
-			this->lblReceipt->Name = L"lblReceipt";
-			this->lblReceipt->Size = System::Drawing::Size(113, 25);
-			this->lblReceipt->TabIndex = 13;
-			this->lblReceipt->Text = L"Receipt No:";
-			// 
-			// txtReceipt
-			// 
-			this->txtReceipt->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->txtReceipt->Location = System::Drawing::Point(126, 124);
-			this->txtReceipt->Name = L"txtReceipt";
-			this->txtReceipt->Size = System::Drawing::Size(228, 30);
-			this->txtReceipt->TabIndex = 14;
-			// 
-			// btnDeletePayment
-			// 
-			this->btnDeletePayment->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.8F, System::Drawing::FontStyle::Regular,
-				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
-			this->btnDeletePayment->Location = System::Drawing::Point(200, 174);
-			this->btnDeletePayment->Name = L"btnDeletePayment";
-			this->btnDeletePayment->Size = System::Drawing::Size(163, 36);
-			this->btnDeletePayment->TabIndex = 15;
-			this->btnDeletePayment->Text = L"Delete Payment";
-			this->btnDeletePayment->UseVisualStyleBackColor = true;
-			// 
 			// dgvPayments
 			// 
 			this->dgvPayments->AllowUserToAddRows = false;
@@ -385,6 +392,7 @@ namespace UARMS {
 			this->dgvPayments->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
 			this->dgvPayments->Size = System::Drawing::Size(837, 145);
 			this->dgvPayments->TabIndex = 13;
+			this->dgvPayments->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &frmFees::dgvPayments_CellClick);
 			// 
 			// btnClose
 			// 
@@ -396,6 +404,7 @@ namespace UARMS {
 			this->btnClose->TabIndex = 12;
 			this->btnClose->Text = L"Close";
 			this->btnClose->UseVisualStyleBackColor = true;
+			this->btnClose->Click += gcnew System::EventHandler(this, &frmFees::btnClose_Click);
 			// 
 			// frmFees
 			// 
@@ -429,5 +438,136 @@ namespace UARMS {
 #pragma endregion
 	private: System::Void lblClearance_Click(System::Object^ sender, System::EventArgs^ e) {}
 private: System::Void label1_Click(System::Object^ sender, System::EventArgs^ e) {}
+private: System::Void cboStudent_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
+	if (loading) return;
+	try { LoadFees(); }
+	catch (Exception^ ex) { ShowError(ex); }
+}
+private: System::Void dgvFees_CellClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e) {
+	if (e->RowIndex < 0) return;
+	DataGridViewRow^ row = dgvFees->Rows[e->RowIndex];
+	selectedFeeId = Convert::ToInt32(row->Cells["FeeID"]->Value);
+	txtDescription->Text = row->Cells["Description"]->Value->ToString();
+	txtAmountDue->Text = String::Format("{0:0.00}", row->Cells["AmountDue"]->Value);
+	cboSemester->SelectedValue = row->Cells["SemesterID"]->Value;
+	try { LoadPayments(); }
+	catch (Exception^ ex) { ShowError(ex); }
+}
+private: System::Void dgvPayments_CellClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e) {
+	if (e->RowIndex < 0) return;
+	selectedPaymentId = Convert::ToInt32(dgvPayments->Rows[e->RowIndex]->Cells["PaymentID"]->Value);
+}
+private: System::Void btnAddFee_Click(System::Object^ sender, System::EventArgs^ e) {
+	String^ studentId = SelectedStudentId();
+	String^ description = txtDescription->Text->Trim();
+	double amount = 0;
+	if (studentId->Length == 0 || cboSemester->SelectedValue == nullptr) { Warn("Choose a student and a semester."); return; }
+	if (description->Length == 0) { Warn("Enter a description, e.g. Tuition 2026/2027 Semester 2."); return; }
+	if (!Double::TryParse(txtAmountDue->Text->Trim(), amount) || amount <= 0) { Warn("Amount due must be a number above 0."); return; }
+	try {
+		MySqlCommand^ cmd = gcnew MySqlCommand(
+			"INSERT INTO fee (studentId, semesterId, description, amountDue) VALUES (@s, @sem, @d, @a)");
+		cmd->Parameters->AddWithValue("@s", studentId);
+		cmd->Parameters->AddWithValue("@sem", cboSemester->SelectedValue);
+		cmd->Parameters->AddWithValue("@d", description);
+		cmd->Parameters->AddWithValue("@a", amount);
+		Db::Execute(cmd);
+		MessageBox::Show("Fee added.");
+		LoadFees();
+	}
+	catch (Exception^ ex) { ShowError(ex); }
+}
+private: System::Void btnUpdateFee_Click(System::Object^ sender, System::EventArgs^ e) {
+	String^ description = txtDescription->Text->Trim();
+	double amount = 0;
+	if (selectedFeeId == 0) { Warn("Click a fee in the table first."); return; }
+	if (description->Length == 0) { Warn("Enter a description."); return; }
+	if (!Double::TryParse(txtAmountDue->Text->Trim(), amount) || amount <= 0) { Warn("Amount due must be a number above 0."); return; }
+	try {
+		Fee fee = LoadFee(selectedFeeId);
+		if (amount < fee.getAmountPaid()) {
+			Warn("Amount due cannot be less than what is already paid (GHS " + Money(fee.getAmountPaid()) + ").");
+			return;
+		}
+		MySqlCommand^ cmd = gcnew MySqlCommand(
+			"UPDATE fee SET semesterId = @sem, description = @d, amountDue = @a WHERE feeId = @fee");
+		cmd->Parameters->AddWithValue("@sem", cboSemester->SelectedValue);
+		cmd->Parameters->AddWithValue("@d", description);
+		cmd->Parameters->AddWithValue("@a", amount);
+		cmd->Parameters->AddWithValue("@fee", selectedFeeId);
+		Db::Execute(cmd);
+		MessageBox::Show("Fee updated.");
+		LoadFees();
+	}
+	catch (Exception^ ex) { ShowError(ex); }
+}
+private: System::Void btnDeleteFee_Click(System::Object^ sender, System::EventArgs^ e) {
+	if (selectedFeeId == 0) { Warn("Click a fee in the table first."); return; }
+	try {
+		MySqlCommand^ countCmd = gcnew MySqlCommand("SELECT COUNT(*) FROM payment WHERE feeId = @fee");
+		countCmd->Parameters->AddWithValue("@fee", selectedFeeId);
+		if (Convert::ToInt32(Db::Scalar(countCmd)) > 0) {
+			Warn("This fee already has payments. Delete its payments first.");
+			return;
+		}
+		if (MessageBox::Show("Delete this fee?", "Confirm", MessageBoxButtons::YesNo, MessageBoxIcon::Question)
+			!= System::Windows::Forms::DialogResult::Yes) return;
+
+		MySqlCommand^ cmd = gcnew MySqlCommand("DELETE FROM fee WHERE feeId = @fee");
+		cmd->Parameters->AddWithValue("@fee", selectedFeeId);
+		Db::Execute(cmd);
+		MessageBox::Show("Fee deleted.");
+		LoadFees();
+	}
+	catch (Exception^ ex) { ShowError(ex); }
+}
+private: System::Void btnRecordPayment_Click(System::Object^ sender, System::EventArgs^ e) {
+	double amount = 0;
+	String^ receipt = txtReceipt->Text->Trim();
+	if (selectedFeeId == 0) { Warn("Click the fee being paid in the fees table first."); return; }
+	if (!Double::TryParse(txtAmountPaid->Text->Trim(), amount) || amount <= 0) { Warn("Amount paid must be a number above 0."); return; }
+	if (receipt->Length == 0) { Warn("Enter the receipt number."); return; }
+	try {
+		Fee fee = LoadFee(selectedFeeId);
+		if (amount > fee.calculateBalance() + 0.005) {
+			Warn("Payment is more than the balance of GHS " + Money(fee.calculateBalance()) + ".");
+			return;
+		}
+		MySqlCommand^ cmd = gcnew MySqlCommand(
+			"INSERT INTO payment (feeId, amountPaid, paymentDate, method, receiptNo, recordedBy) "
+			"VALUES (@fee, @a, CURDATE(), @m, @r, @by)");
+		cmd->Parameters->AddWithValue("@fee", selectedFeeId);
+		cmd->Parameters->AddWithValue("@a", amount);
+		cmd->Parameters->AddWithValue("@m", cboMethod->Text);
+		cmd->Parameters->AddWithValue("@r", receipt);
+		cmd->Parameters->AddWithValue("@by", currentUser->email);   // audit: who recorded it
+		Db::Execute(cmd);
+
+		fee.recordPayment(amount);   // UML Fee: status after this payment
+		MessageBox::Show("Payment recorded. This fee is now " + ToNet(fee.getPaymentStatus()) + ".");
+		LoadFees();
+	}
+	catch (MySqlException^ ex) {
+		if (ex->Number == 1062) Warn("That receipt number has already been used.");
+		else ShowError(ex);
+	}
+	catch (Exception^ ex) { ShowError(ex); }
+}
+private: System::Void btnDeletePayment_Click(System::Object^ sender, System::EventArgs^ e) {
+	if (selectedPaymentId == 0) { Warn("Click a payment in the payments table first."); return; }
+	if (MessageBox::Show("Delete this payment?", "Confirm", MessageBoxButtons::YesNo, MessageBoxIcon::Question)
+		!= System::Windows::Forms::DialogResult::Yes) return;
+	try {
+		MySqlCommand^ cmd = gcnew MySqlCommand("DELETE FROM payment WHERE paymentId = @p");
+		cmd->Parameters->AddWithValue("@p", selectedPaymentId);
+		Db::Execute(cmd);
+		MessageBox::Show("Payment deleted.");
+		LoadFees();
+	}
+	catch (Exception^ ex) { ShowError(ex); }
+}
+private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
+	this->Close();
+}
 };
 }
