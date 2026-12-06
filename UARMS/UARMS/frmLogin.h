@@ -1,4 +1,5 @@
 #pragma once
+#include "AcademicService.h"
 
 namespace UARMS {
 
@@ -9,18 +10,24 @@ namespace UARMS {
 	using namespace System::Data;
 	using namespace System::Drawing;
 
+	using namespace MySql::Data::MySqlClient;
+
 	/// <summary>
 	/// Summary for frmLogin
 	/// </summary>
 	public ref class frmLogin : public System::Windows::Forms::Form
 	{
 	public:
+		User^ user;
+
 		frmLogin(void)
 		{
 			InitializeComponent();
 			//
 			//TODO: Add the constructor code here
 			//
+
+			user = gcnew User();
 		}
 
 	protected:
@@ -128,6 +135,7 @@ namespace UARMS {
 			this->btnLogin->TabIndex = 5;
 			this->btnLogin->Text = L"Login";
 			this->btnLogin->UseVisualStyleBackColor = true;
+			this->btnLogin->Click += gcnew System::EventHandler(this, &frmLogin::btnLogin_Click);
 			// 
 			// btnCancel
 			// 
@@ -139,6 +147,7 @@ namespace UARMS {
 			this->btnCancel->TabIndex = 6;
 			this->btnCancel->Text = L"Cancel";
 			this->btnCancel->UseVisualStyleBackColor = true;
+			this->btnCancel->Click += gcnew System::EventHandler(this, &frmLogin::btnCancel_Click);
 			// 
 			// frmLogin
 			// 
@@ -163,5 +172,50 @@ namespace UARMS {
 
 		}
 #pragma endregion
-	};
+	private: System::Void btnLogin_Click(System::Object^ sender, System::EventArgs^ e) {
+		String^ email = txtEmail->Text->Trim();
+		String^ password = txtPassword->Text;
+		if (email->Length == 0 || password->Length == 0) {
+			MessageBox::Show("Please enter your email and password.", "Login",
+				MessageBoxButtons::OK, MessageBoxIcon::Warning);
+			return;
+		}
+		try {
+			MySqlCommand^ cmd = gcnew MySqlCommand(
+				"SELECT u.id, u.FirstName, u.LastName, u.Email, u.Role, s.studentId, f.facultyId "
+				"FROM users u "
+				"LEFT JOIN student s ON s.personId = u.personId "
+				"LEFT JOIN faculty f ON f.personId = u.personId "
+				"WHERE u.Email = @email AND u.Password = SHA2(@pwd, 256)");
+			cmd->Parameters->AddWithValue("@email", email);
+			cmd->Parameters->AddWithValue("@pwd", password);
+			DataTable^ dt = Db::GetTable(cmd);
+
+			if (dt->Rows->Count == 0) {
+				MessageBox::Show("Email or password is incorrect.", "Login",
+					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				txtPassword->Clear();
+				return;
+			}
+
+			DataRow^ row = dt->Rows[0];
+			user->id = Convert::ToInt32(row["id"]);
+			user->fName = row["FirstName"]->ToString();
+			user->lName = row["LastName"]->ToString();
+			user->email = row["Email"]->ToString();
+			user->roleNum = Convert::ToInt32(row["Role"]);
+			user->studentId = row["studentId"]->ToString();
+			user->facultyId = row["facultyId"]->ToString();
+			this->Close();
+		}
+		catch (Exception^ ex) {
+			MessageBox::Show("Failed to connect to the database: " + ex->Message,
+				"Database Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		}
+	
+	}
+private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
+	this->Close();
+}
+};
 }
