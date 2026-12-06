@@ -1,4 +1,5 @@
 #pragma once
+#include "User.h"
 
 namespace UARMS {
 
@@ -15,12 +16,15 @@ namespace UARMS {
 	public ref class frmMain : public System::Windows::Forms::Form
 	{
 	public:
-		frmMain(void)
+		frmMain(User^ user)
 		{
 			InitializeComponent();
 			//
 			//TODO: Add the constructor code here
 			//
+
+			currentUser = user;
+			ApplyRolePermissions();
 		}
 
 	protected:
@@ -61,6 +65,19 @@ namespace UARMS {
 
 
 #pragma region Windows Form Designer generated code
+
+		User^ currentUser;
+
+		// Role-based access
+		void ApplyRolePermissions() {
+			mnuStudent->Visible = currentUser->IsStudent();
+			mnuFaculty->Visible = currentUser->IsFaculty();
+			mnuAdministration->Visible = currentUser->IsAdmin();
+			mnuReports->Visible = currentUser->IsAdmin();
+			mnuSystemSetup->Visible = currentUser->IsAdmin();
+			this->Text = "UARMS - " + currentUser->FullName() + " (" + currentUser->RoleName() + ")";
+		}
+
 		/// <summary>
 		/// Required method for Designer support - do not modify
 		/// the contents of this method with the code editor.
@@ -189,13 +206,13 @@ namespace UARMS {
 			// mnuTranscripts
 			// 
 			this->mnuTranscripts->Name = L"mnuTranscripts";
-			this->mnuTranscripts->Size = System::Drawing::Size(224, 26);
+			this->mnuTranscripts->Size = System::Drawing::Size(192, 26);
 			this->mnuTranscripts->Text = L"Transcripts ";
 			// 
 			// mnuGraduatingList
 			// 
 			this->mnuGraduatingList->Name = L"mnuGraduatingList";
-			this->mnuGraduatingList->Size = System::Drawing::Size(224, 26);
+			this->mnuGraduatingList->Size = System::Drawing::Size(192, 26);
 			this->mnuGraduatingList->Text = L"Graduating List";
 			// 
 			// mnuSystemSetup
@@ -221,6 +238,7 @@ namespace UARMS {
 			this->Name = L"frmMain";
 			this->Text = L"UARMS ";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
+			this->FormClosing += gcnew System::Windows::Forms::FormClosingEventHandler(this, &frmMain::frmMain_FormClosing);
 			this->menuStrip1->ResumeLayout(false);
 			this->menuStrip1->PerformLayout();
 			this->ResumeLayout(false);
@@ -228,5 +246,11 @@ namespace UARMS {
 
 		}
 #pragma endregion
-	};
+	private: System::Void frmMain_FormClosing(System::Object^ sender, System::Windows::Forms::FormClosingEventArgs^ e) {
+		if (MessageBox::Show("Do you want to exit?", "Confirm Exit", MessageBoxButtons::YesNo,
+			MessageBoxIcon::Question) == System::Windows::Forms::DialogResult::No) {
+			e->Cancel = true;
+		}
+	}
+};
 }
