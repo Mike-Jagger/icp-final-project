@@ -31,6 +31,9 @@
     <ClInclude Include="frmFees.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="frmGraduatingList.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="frmLogin.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -64,6 +67,7 @@
     <ClCompile Include="Faculty.cpp" />
     <ClCompile Include="Fee.cpp" />
     <ClCompile Include="frmFees.cpp" />
+    <ClCompile Include="frmGraduatingList.cpp" />
     <ClCompile Include="frmLogin.cpp" />
     <ClCompile Include="frmMain.cpp" />
     <ClCompile Include="frmRegistration.cpp" />
@@ -91,6 +95,9 @@
   <ItemGroup>
     <EmbeddedResource Include="frmFees.resx">
       <DependentUpon>frmFees.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmGraduatingList.resx">
+      <DependentUpon>frmGraduatingList.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmLogin.resx">
       <DependentUpon>frmLogin.h</DependentUpon>

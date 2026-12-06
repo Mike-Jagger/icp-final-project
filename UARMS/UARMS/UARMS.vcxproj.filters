@@ -84,6 +84,9 @@
     <ClInclude Include="frmTranscript.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="frmGraduatingList.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AcademicOperations.cpp">
@@ -144,6 +147,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="frmTranscript.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="frmGraduatingList.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
