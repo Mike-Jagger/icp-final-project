@@ -18,12 +18,14 @@ namespace UARMS {
 	public ref class frmStanding : public System::Windows::Forms::Form
 	{
 	public:
-		frmStanding(void)
+		frmStanding(User^ user)
 		{
 			InitializeComponent();
 			//
 			//TODO: Add the constructor code here
 			//
+			currentUser = user;
+			SetupForm();
 		}
 
 	protected:
@@ -65,6 +67,127 @@ namespace UARMS {
 		System::ComponentModel::Container ^components;
 
 #pragma region Windows Form Designer generated code
+		User^ currentUser;
+
+		void ShowError(Exception^ ex) {
+			MessageBox::Show(ex->Message, "Database Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		}
+
+		String^ SelectedStudentId() {
+			if (cboStudent->SelectedValue == nullptr) return "";
+			return cboStudent->SelectedValue->ToString();
+		}
+
+		void SetupForm() {
+			bool isAdmin = currentUser->IsAdmin();
+			cboStudent->Enabled = !currentUser->IsStudent();
+			btnCalculateAll->Visible = isAdmin;
+			lblFilter->Visible = !currentUser->IsStudent();
+			cboFilter->Visible = !currentUser->IsStudent();
+			if (currentUser->IsStudent()) {
+				this->Text = "My Academic Standing";
+				btnShowReport->Text = "Show My History";
+			}
+
+			cboFilter->Items->Clear();
+			cboFilter->Items->Add("All students");
+			cboFilter->Items->Add("Dean's List only");
+			cboFilter->Items->Add("Probation only");
+			cboFilter->SelectedIndex = 0;
+
+			try {
+				BindCombo(cboStudent, GetStudentList(currentUser), "label", "studentId");
+				BindCombo(cboSemester, Db::GetTable(
+					"SELECT semesterId, CONCAT(name, ' ', academicYear) AS label FROM semester ORDER BY startDate DESC"),
+					"label", "semesterId");
+				ShowReport();
+			}
+			catch (Exception^ ex) { ShowError(ex); }
+		}
+
+		DateTime SemesterStart(int semesterId) {
+			MySqlCommand^ cmd = gcnew MySqlCommand("SELECT startDate FROM semester WHERE semesterId = @sem");
+			cmd->Parameters->AddWithValue("@sem", semesterId);
+			return Convert::ToDateTime(Db::Scalar(cmd));
+		}
+
+		// Calculates one student's standing for one semester with the AcademicStanding class.
+		// Returns a text summary, or nullptr if the student has no graded course that semester.
+		String^ CalculateFor(String^ studentId, int semesterId, DateTime semesterStart,
+			const StandingRules& rules, bool save) {
+			DataTable^ rows = GetGradedCourses(studentId);
+			std::vector<CourseResult> semesterResults;
+			std::vector<CourseResult> cumulativeResults;
+
+			for each (DataRow ^ row in rows->Rows) {
+				DateTime start = Convert::ToDateTime(row["startDate"]);
+				if (start > semesterStart) continue;   // later semesters are not part of this CGPA
+				CourseResult result = MakeResult(row);
+				cumulativeResults.push_back(result);
+				if (Convert::ToInt32(row["semesterId"]) == semesterId) semesterResults.push_back(result);
+			}
+			if (semesterResults.empty()) return nullptr;
+
+			AcademicStanding standing(ToStd(studentId), semesterId);
+			standing.evaluate(semesterResults, cumulativeResults, rules);
+
+			if (save) {
+				MySqlCommand^ cmd = gcnew MySqlCommand(
+					"INSERT INTO academic_standing (studentId, semesterId, semesterGPA, cumulativeGPA, deanListStatus, probationStatus) "
+					"VALUES (@s, @sem, @gpa, @cgpa, @dean, @prob) "
+					"ON DUPLICATE KEY UPDATE semesterGPA = VALUES(semesterGPA), cumulativeGPA = VALUES(cumulativeGPA), "
+					"deanListStatus = VALUES(deanListStatus), probationStatus = VALUES(probationStatus)");
+				cmd->Parameters->AddWithValue("@s", studentId);
+				cmd->Parameters->AddWithValue("@sem", semesterId);
+				cmd->Parameters->AddWithValue("@gpa", Math::Round(standing.getSemesterGPA(), 2));
+				cmd->Parameters->AddWithValue("@cgpa", Math::Round(standing.getCumulativeGPA(), 2));
+				cmd->Parameters->AddWithValue("@dean", standing.checkDeanList());
+				cmd->Parameters->AddWithValue("@prob", standing.checkProbation());
+				Db::Execute(cmd);
+			}
+
+			return String::Format(
+				"Student:            {0}\r\n"
+				"Semester GPA:       {1:0.00}  ({2} credits)\r\n"
+				"Cumulative GPA:     {3:0.00}  ({4} credits earned)\r\n"
+				"Dean's List:        {5}\r\n"
+				"Academic probation: {6}",
+				studentId,
+				standing.getSemesterGPA(), AcademicStanding::creditsAttempted(semesterResults),
+				standing.getCumulativeGPA(), AcademicStanding::creditsEarned(cumulativeResults),
+				standing.checkDeanList() ? gcnew String("YES") : gcnew String("No"),
+				standing.checkProbation() ? gcnew String("YES") : gcnew String("No"));
+		}
+
+		// Saved standing: a student sees their own history; staff see one semester, filtered.
+		void ShowReport() {
+			MySqlCommand^ cmd = gcnew MySqlCommand();
+			String^ sql =
+				"SELECT a.studentId AS StudentID, CONCAT(p.firstName, ' ', p.lastName) AS Name, "
+				"CONCAT(sem.name, ' ', sem.academicYear) AS Semester, a.semesterGPA AS SemesterGPA, "
+				"a.cumulativeGPA AS CGPA, IF(a.deanListStatus = 1, 'Yes', 'No') AS DeansList, "
+				"IF(a.probationStatus = 1, 'Yes', 'No') AS Probation "
+				"FROM academic_standing a "
+				"JOIN student s ON s.studentId = a.studentId "
+				"JOIN person p ON p.personId = s.personId "
+				"JOIN semester sem ON sem.semesterId = a.semesterId ";
+			if (currentUser->IsStudent()) {
+				sql += "WHERE a.studentId = @s ORDER BY sem.startDate";
+				cmd->Parameters->AddWithValue("@s", currentUser->studentId);
+			}
+			else {
+				if (cboSemester->SelectedValue == nullptr) return;
+				sql += "WHERE a.semesterId = @sem";
+				cmd->Parameters->AddWithValue("@sem", cboSemester->SelectedValue);
+				if (cboFilter->SelectedIndex == 1) sql += " AND a.deanListStatus = 1";
+				if (cboFilter->SelectedIndex == 2) sql += " AND a.probationStatus = 1";
+				sql += " ORDER BY a.semesterGPA DESC";
+			}
+			cmd->CommandText = sql;
+			dgvStanding->DataSource = Db::GetTable(cmd);
+		}
+
+
 		/// <summary>
 		/// Required method for Designer support - do not modify
 		/// the contents of this method with the code editor.
