@@ -31,6 +31,9 @@
     <ClInclude Include="frmLogin.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="frmMain.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="Grade.h" />
     <ClInclude Include="Interop.h" />
     <ClInclude Include="Person.h" />
@@ -49,6 +52,7 @@
     <ClCompile Include="Faculty.cpp" />
     <ClCompile Include="Fee.cpp" />
     <ClCompile Include="frmLogin.cpp" />
+    <ClCompile Include="frmMain.cpp" />
     <ClCompile Include="Grade.cpp" />
     <ClCompile Include="Person.cpp" />
     <ClCompile Include="Programme.cpp" />
@@ -66,6 +70,11 @@
     <Reference Include="System.Windows" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="frmLogin.resx">
+      <DependentUpon>frmLogin.h</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
