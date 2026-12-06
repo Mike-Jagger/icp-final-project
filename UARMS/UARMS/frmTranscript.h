@@ -1,4 +1,5 @@
 #pragma once
+#include "AcademicService.h"
 
 namespace UARMS {
 
@@ -9,18 +10,23 @@ namespace UARMS {
 	using namespace System::Data;
 	using namespace System::Drawing;
 
+	using namespace MySql::Data::MySqlClient;
+
 	/// <summary>
 	/// Summary for frmTranscript
 	/// </summary>
 	public ref class frmTranscript : public System::Windows::Forms::Form
 	{
 	public:
-		frmTranscript(void)
+		frmTranscript(User^ user)
 		{
 			InitializeComponent();
 			//
 			//TODO: Add the constructor code here
 			//
+			currentUser = user;
+			printIndex = 0;
+			SetupForm();
 		}
 
 	protected:
@@ -52,6 +58,137 @@ namespace UARMS {
 		System::ComponentModel::Container ^components;
 
 #pragma region Windows Form Designer generated code
+		User^ currentUser;
+		array<String^>^ printLines;   // lines still to print
+		int printIndex;
+
+		void ShowError(Exception^ ex) {
+			MessageBox::Show(ex->Message, "Database Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		}
+
+		String^ SelectedStudentId() {
+			if (cboStudent->SelectedValue == nullptr) return "";
+			return cboStudent->SelectedValue->ToString();
+		}
+
+		void SetupForm() {
+			cboStudent->Enabled = currentUser->IsAdmin();
+			if (currentUser->IsStudent()) this->Text = "My Transcript";
+			try {
+				BindCombo(cboStudent, GetStudentList(currentUser), "label", "studentId");
+				if (currentUser->IsStudent()) txtTranscript->Text = BuildTranscript(SelectedStudentId());
+			}
+			catch (Exception^ ex) { ShowError(ex); }
+		}
+
+		// Semester footer: semester GPA from this semester's courses, CGPA from all courses so far.
+		void AppendSemesterTotals(System::Text::StringBuilder^ sb,
+			const std::vector<CourseResult>& semesterResults,
+			const std::vector<CourseResult>& allResults) {
+			sb->AppendLine(gcnew String(L'-', 70));
+			sb->AppendLine(String::Format("Semester: {0} credits, GPA {1:0.00}     Cumulative: {2} credits earned, CGPA {3:0.00}",
+				AcademicStanding::creditsAttempted(semesterResults), AcademicStanding::calculateGPA(semesterResults),
+				AcademicStanding::creditsEarned(allResults), AcademicStanding::calculateGPA(allResults)));
+		}
+
+		String^ BuildTranscript(String^ studentId) {
+			MySqlCommand^ infoCmd = gcnew MySqlCommand(
+				"SELECT s.studentId, p.firstName, p.lastName, pr.programmeName, d.departmentName, s.admissionYear, s.status "
+				"FROM student s JOIN person p ON p.personId = s.personId "
+				"JOIN programme pr ON pr.programmeId = s.programmeId "
+				"JOIN department d ON d.departmentId = pr.departmentId "
+				"WHERE s.studentId = @id");
+			infoCmd->Parameters->AddWithValue("@id", studentId);
+			DataTable^ info = Db::GetTable(infoCmd);
+			if (info->Rows->Count == 0) return "Student not found.";
+			DataRow^ st = info->Rows[0];
+
+			StandingRules rules = LoadStandingRules();
+			DataTable^ rows = GetGradedCourses(studentId);
+			String^ doubleLine = gcnew String(L'=', 70);
+			String^ singleLine = gcnew String(L'-', 70);
+			System::Text::StringBuilder^ sb = gcnew System::Text::StringBuilder();
+
+			// Header
+			sb->AppendLine(doubleLine);
+			sb->AppendLine("                         ASHESI UNIVERSITY");
+			sb->AppendLine("                        ACADEMIC TRANSCRIPT");
+			sb->AppendLine(doubleLine);
+			sb->AppendLine(String::Format("Name:        {0} {1}", st["firstName"], st["lastName"]));
+			sb->AppendLine(String::Format("Student ID:  {0}", st["studentId"]));
+			sb->AppendLine(String::Format("Programme:   {0}", st["programmeName"]));
+			sb->AppendLine(String::Format("Department:  {0}", st["departmentName"]));
+			sb->AppendLine(String::Format("Admitted:    {0}        Status: {1}", st["admissionYear"], st["status"]));
+
+			// Courses, grouped by semester (rows are ordered by semester start date)
+			std::vector<CourseResult> semesterResults;
+			std::vector<CourseResult> allResults;
+			int currentSemester = -1;
+
+			for each (DataRow ^ row in rows->Rows) {
+				int semesterId = Convert::ToInt32(row["semesterId"]);
+				if (semesterId != currentSemester) {
+					if (currentSemester != -1) AppendSemesterTotals(sb, semesterResults, allResults);
+					semesterResults.clear();
+					currentSemester = semesterId;
+					sb->AppendLine();
+					sb->AppendLine(String::Format("{0} {1}", row["semesterName"], row["academicYear"])->ToUpper());
+					sb->AppendLine(singleLine);
+					sb->AppendLine(String::Format("{0,-9} {1,-34} {2,6} {3,6} {4,-5} {5,5}",
+						"Code", "Course title", "Credit", "Score", "Grade", "GP"));
+					sb->AppendLine(singleLine);
+				}
+
+				double score = Convert::ToDouble(row["score"]);
+				CourseResult result = MakeResult(row);
+				semesterResults.push_back(result);
+				allResults.push_back(result);
+
+				String^ title = row["title"]->ToString();
+				if (title->Length > 34) title = title->Substring(0, 31) + "...";
+				sb->AppendLine(String::Format("{0,-9} {1,-34} {2,6} {3,6:0.0} {4,-5} {5,5:0.00}",
+					row["courseCode"], title, result.creditHours, score, LetterFor(score), result.gradePoint));
+			}
+
+			if (currentSemester != -1) {
+				AppendSemesterTotals(sb, semesterResults, allResults);
+			}
+			else {
+				sb->AppendLine();
+				sb->AppendLine("No graded courses yet.");
+			}
+
+			// Summary
+			double cgpa = AcademicStanding::calculateGPA(allResults);
+			String^ standing = "Good standing";
+			if (!allResults.empty() && cgpa < rules.probationBelowCgpa) standing = "Academic probation";
+
+			sb->AppendLine();
+			sb->AppendLine(doubleLine);
+			sb->AppendLine(String::Format("Credits attempted: {0}     Credits earned: {1}",
+				AcademicStanding::creditsAttempted(allResults), AcademicStanding::creditsEarned(allResults)));
+			sb->AppendLine(String::Format("CUMULATIVE GPA:    {0:0.00}", cgpa));
+			sb->AppendLine("Academic standing: " + standing);
+			sb->AppendLine("Class on current CGPA: " + ToNet(AcademicStanding::classifyDegree(cgpa, rules)));
+			sb->AppendLine(doubleLine);
+			sb->AppendLine(String::Format("Generated {0:dd MMM yyyy HH:mm} by {1}", DateTime::Now, currentUser->FullName()));
+			sb->AppendLine("Only graded courses are listed. Courses in progress appear once graded.");
+			return sb->ToString();
+		}
+
+		// Draws the transcript lines page by page (used by Print).
+		void PrintTranscriptPage(System::Object^ sender, System::Drawing::Printing::PrintPageEventArgs^ e) {
+			System::Drawing::Font^ font = gcnew System::Drawing::Font("Courier New", 9);
+			float lineHeight = font->GetHeight(e->Graphics);
+			float y = (float)e->MarginBounds.Top;
+			while (printIndex < printLines->Length && y + lineHeight <= e->MarginBounds.Bottom) {
+				e->Graphics->DrawString(printLines[printIndex], font, Brushes::Black, (float)e->MarginBounds.Left, y);
+				y += lineHeight;
+				printIndex++;
+			}
+			e->HasMorePages = printIndex < printLines->Length;
+		}
+
 		/// <summary>
 		/// Required method for Designer support - do not modify
 		/// the contents of this method with the code editor.
