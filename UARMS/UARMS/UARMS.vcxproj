@@ -37,6 +37,9 @@
     <ClInclude Include="frmMain.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="frmRegistration.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="Grade.h" />
     <ClInclude Include="Interop.h" />
     <ClInclude Include="Person.h" />
@@ -57,6 +60,7 @@
     <ClCompile Include="frmFees.cpp" />
     <ClCompile Include="frmLogin.cpp" />
     <ClCompile Include="frmMain.cpp" />
+    <ClCompile Include="frmRegistration.cpp" />
     <ClCompile Include="Grade.cpp" />
     <ClCompile Include="mainProgram.cpp" />
     <ClCompile Include="Person.cpp" />
@@ -85,6 +89,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRegistration.resx">
+      <DependentUpon>frmRegistration.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup Label="Globals">
