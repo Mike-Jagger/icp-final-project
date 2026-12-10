@@ -1,7 +1,6 @@
 #include "AdminStaff.h"
 #include <iostream>
 using namespace std;
-//included outputs just for terminal sake.
 AdminStaff::AdminStaff(string id, string first, string last, string mail, string phone, string staffID, string department, string staffRole) : Person(id, first, last, mail, phone) {
     staffId = staffID;
     departmentId = department;

@@ -1,15 +1,15 @@
 #pragma once
-// UML class: AcademicStanding. Thresholds come from the `settings` table instead of being hard-coded.
+// Calculates academic standing using thresholds from the settings table.
 #include <string>
 #include <vector>
 
-// One graded course: its credits and the grade point from Grade class.
+// A graded course and the credits and grade point it contributes.
 struct CourseResult {
     int creditHours;
     double gradePoint;
 };
 
-// Thresholds loaded from the database `settings` table.
+// Academic thresholds loaded from the database.
 struct StandingRules {
     double deansListMinGpa = 3.50;
     double probationBelowCgpa = 2.00;
@@ -39,14 +39,14 @@ public:
     double getSemesterGPA() const;
     double getCumulativeGPA() const;
 
-    // GPA = sum(gradePoint x credits) / sum(credits)
+    // Semester GPA: (sum of grade point times credits) / total credits.
     static double calculateGPA(const std::vector<CourseResult>& results);
     
-    // Credits with a passing grade (grade point above 0)
+    // Credits earned for courses with a grade point above 0.
     static int creditsEarned(const std::vector<CourseResult>& results);
     static int creditsAttempted(const std::vector<CourseResult>& results);
 
-    // Works out semester GPA, CGPA, Dean's List and probation in one call.
+    // Calculates GPA, CGPA, Dean's List status and probation status.
     void evaluate(const std::vector<CourseResult>& semesterResults,
         const std::vector<CourseResult>& cumulativeResults,
         const StandingRules& rules);
@@ -54,6 +54,6 @@ public:
     bool checkDeanList() const;
     bool checkProbation() const;
 
-    // First Class, Second Class (Upper Division), ... from the CGPA
+    // Class designation based on the student's CGPA.
     static std::string classifyDegree(double cgpa, const StandingRules& rules);
 };

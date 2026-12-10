@@ -11,7 +11,7 @@ private:
     std::string studentId;
     int offeringId;
     std::string registrationDate;
-    std::string status; //for status we are checking if the person is enrolled or not.
+    std::string status; // Whether the person is currently enrolled or has dropped.
 
 public:
     Registration();

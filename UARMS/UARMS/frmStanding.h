@@ -24,7 +24,6 @@ namespace UARMS {
 			InitializeComponent();
 			Theme::ApplyDialog(this, "GPA, Dean's List and probation");
 			//
-			//TODO: Add the constructor code here
 			//
 			currentUser = user;
 			SetupForm();
@@ -113,8 +112,8 @@ namespace UARMS {
 			return Convert::ToDateTime(Db::Scalar(cmd));
 		}
 
-		// Calculates one student's standing for one semester with the AcademicStanding class.
-		// Returns a text summary, or nullptr if the student has no graded course that semester.
+		// Calculates a student's standing for one semester.
+		// Returns no result if the student has no graded course that semester.
 		String^ CalculateFor(String^ studentId, int semesterId, DateTime semesterStart,
 			const StandingRules& rules, bool save) {
 			DataTable^ rows = GetGradedCourses(studentId);
@@ -161,7 +160,7 @@ namespace UARMS {
 				standing.checkProbation() ? gcnew String("YES") : gcnew String("No"));
 		}
 
-		// Saved standing: a student sees their own history; staff see one semester, filtered.
+		// Students can see their own history. Staff can filter by semester.
 		void ShowReport() {
 			MySqlCommand^ cmd = gcnew MySqlCommand();
 			String^ sql =

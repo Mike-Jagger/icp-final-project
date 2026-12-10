@@ -1,7 +1,6 @@
 #pragma once
 
-// Converts text between .NET (String^) and standard C++ (std::string),
-// so the Windows Forms GUI can call native C++ classes.
+// Helps convert between Windows Forms strings and standard C++ strings.
 #include <string>
 #include <msclr/marshal_cppstd.h>
 

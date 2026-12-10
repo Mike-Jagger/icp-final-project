@@ -24,7 +24,6 @@ namespace UARMS {
 			InitializeComponent();
 			Theme::ApplyDialog(this, "Full academic record by semester");
 			//
-			//TODO: Add the constructor code here
 			//
 			currentUser = user;
 			printIndex = 0;

@@ -39,21 +39,21 @@ private:
 public:
     AcademicOperations();
 
-    // Course management: allows addition of course, adding prerequisite courses and listing the available courses
+    // Add courses and prerequisites, and view available courses.
     bool addCourse(const Course& course);
     bool addPrerequisiteToCourse(const std::string& courseCode, const std::string& prereqCode);
     void listCourses() const;
 
-    // Semester & offering setup for testing/integration
+    // Set up semesters and course offerings for testing and integration.
     bool addSemester(const Semester& semester);
     bool addOffering(const OfferingRecord& offering);
 
-    // Course registration & drop
+    // Register students for courses or let them drop a course.
     bool registerStudentForCourse(const std::string& studentId, int offeringId, const std::string& currentDate, bool hasFinancialClearance, const std::vector<std::string>& completedCourses, std::string& messageOut);
 
     bool dropStudentCourse(int registrationId, const std::string& currentDate,  std::string& messageOut);
 
-    // Grade assignment & update
+    // Add or update grades.
     bool assignOrUpdateGrade(int registrationId, double score, const std::string& facultyId, const std::string& dateEntered,  std::string& messageOut);
 
     void listRegistrationsForStudent(const std::string& studentId) const;

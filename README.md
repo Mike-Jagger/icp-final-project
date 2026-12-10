@@ -20,14 +20,14 @@ UARMS is a Windows desktop application written in **C++/CLI (Windows Forms)** in
 
 ### Demo accounts
 
-| Role | Email | Password | Notes |
-|---|---|---|---|
-| Admin staff | esi.boateng@uarms.edu | admin123 | Full access: setup, fees, registration, reports |
-| Faculty | kojo.owusu@uarms.edu | faculty123 | Lecturer for the CS course offerings |
-| Student | ama.mensah@uarms.edu | student123 | CGPA 4.00, fees cleared |
-| Student | kwame.asante@uarms.edu | student123 | CGPA 2.50 |
-| Student | efua.owusu@uarms.edu | student123 | Business Administration, CGPA 3.50 |
-| Student | yaw.darko@uarms.edu | student123 | Owes GHS 5,000 (registration blocked), failed CS111, on probation |
+| Role        | Email                  | Password   | Notes                                                             |
+| ----------- | ---------------------- | ---------- | ----------------------------------------------------------------- |
+| Admin staff | esi.boateng@uarms.edu  | admin123   | Full access: setup, fees, registration, reports                   |
+| Faculty     | kojo.owusu@uarms.edu   | faculty123 | Lecturer for the CS course offerings                              |
+| Student     | ama.mensah@uarms.edu   | student123 | CGPA 4.00, fees cleared                                           |
+| Student     | kwame.asante@uarms.edu | student123 | CGPA 2.50                                                         |
+| Student     | efua.owusu@uarms.edu   | student123 | Business Administration, CGPA 3.50                                |
+| Student     | yaw.darko@uarms.edu    | student123 | Owes GHS 5,000 (registration blocked), failed CS111, on probation |
 
 The current registration semester is **Semester 2 2026/2027**. Its registration window is open until 29 Jan 2027.
 
@@ -53,43 +53,52 @@ The current registration semester is **Semester 2 2026/2027**. Its registration 
 
 ### Native C++ classes (business logic, follows the UML class diagram)
 
-| File(s) | Class | Purpose |
-|---|---|---|
-| `Person.h/.cpp` | `Person` | Base class: ID, name, email, phone; virtual `displayDetails()` |
-| `Student.h/.cpp` | `Student : Person` | Student ID, programme, admission year |
-| `Faculty.h/.cpp` | `Faculty : Person` | Faculty ID, department, rank |
-| `AdminStaff.h/.cpp` | `AdminStaff : Person` | Staff ID, department, role |
-| `Department.h/.cpp`, `Programme.h/.cpp` | `Department`, `Programme` | Organisation structure |
-| `Course.h/.cpp` | `Course` | Course details and prerequisite checking (`isPrerequisiteMet`) |
-| `Semester.h/.cpp` | `Semester` | Dates and the registration window (`isRegistrationOpen`) |
-| `Registration.h/.cpp` | `Registration` | A student's enrolment in a course offering |
-| `Grade.h/.cpp` | `Grade` | Score → letter grade and grade point (the single grading scale) |
-| `AcademicOperations.h/.cpp` | `AcademicOperations` | In-memory registration and grading rules (console tested) |
-| `Fee.h/.cpp` | `Fee` | Balance, payment status, financial clearance |
-| `AcademicStanding.h/.cpp` | `AcademicStanding` | GPA, CGPA, Dean's List, probation, degree class |
+| File(s)                                 | Class                     | Purpose                                                         |
+| --------------------------------------- | ------------------------- | --------------------------------------------------------------- |
+| `Person.h/.cpp`                         | `Person`                  | Base class: ID, name, email, phone; virtual `displayDetails()`  |
+| `Student.h/.cpp`                        | `Student : Person`        | Student ID, programme, admission year                           |
+| `Faculty.h/.cpp`                        | `Faculty : Person`        | Faculty ID, department, rank                                    |
+| `AdminStaff.h/.cpp`                     | `AdminStaff : Person`     | Staff ID, department, role                                      |
+| `Department.h/.cpp`, `Programme.h/.cpp` | `Department`, `Programme` | Organisation structure                                          |
+| `Course.h/.cpp`                         | `Course`                  | Course details and prerequisite checking (`isPrerequisiteMet`)  |
+| `Semester.h/.cpp`                       | `Semester`                | Dates and the registration window (`isRegistrationOpen`)        |
+| `Registration.h/.cpp`                   | `Registration`            | A student's enrolment in a course offering                      |
+| `Grade.h/.cpp`                          | `Grade`                   | Score → letter grade and grade point (the single grading scale) |
+| `AcademicOperations.h/.cpp`             | `AcademicOperations`      | In-memory registration and grading rules (console tested)       |
+| `Fee.h/.cpp`                            | `Fee`                     | Balance, payment status, financial clearance                    |
+| `AcademicStanding.h/.cpp`               | `AcademicStanding`        | GPA, CGPA, Dean's List, probation, degree class                 |
 
 ### Glue and helpers
 
-| File | Purpose |
-|---|---|
-| `Db.h` | Connection string and three query helpers (`GetTable`, `Execute`, `Scalar`), all parameterised |
-| `Interop.h` | Converts between .NET `String^` and `std::string` so the forms can call the native classes |
-| `AcademicService.h` | Loads data from MySQL into the native classes (grades → `Grade`, fees → `Fee`, settings → `StandingRules`) |
-| `User.h` | The logged-in user and their role |
-| `Theme.h` | Visual styling only (colours, fonts, header bands) |
+| File                | Purpose                                                                                                                                             |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Db.h`              | Connection string and query helpers (`GetTable`, `Execute`, `Scalar`, and `ExecuteAll` for multi-table saves in one transaction), all parameterised |
+| `Interop.h`         | Converts between .NET `String^` and `std::string` so the forms can call the native classes                                                          |
+| `AcademicService.h` | Loads data from MySQL into the native classes (grades → `Grade`, fees → `Fee`, settings → `StandingRules`)                                          |
+| `User.h`            | The logged-in user and their role                                                                                                                   |
+| `SetupHelpers.h`    | Shared helpers for the System Setup forms: combo lists, search filter, new person IDs, plain-English MySQL error messages                           |
+| `Theme.h`           | Visual styling only (colours, fonts, header bands)                                                                                                  |
 
 ### Windows Forms
 
-| Form | Opened from | What it does |
-|---|---|---|
-| `frmLogin` | Start-up | Email + password check (SHA-256), loads the user's role |
-| `frmMain` | After login | MDI main window; menus shown/hidden by role |
-| `frmFees` | Administration / Student | Fees and payments CRUD, outstanding balance, clearance status |
-| `frmRegistration` | Administration / Student | Register and drop courses with clearance, date, seat and prerequisite checks |
-| `frmStanding` | Administration / Faculty / Student | Semester GPA, CGPA, Dean's List and probation |
-| `frmTranscript` | Reports / Student | Transcript by semester; save as .txt or print to PDF |
-| `frmGraduatingList` | Reports | Qualified students with credits, CGPA and class of degree; export to CSV |
-| _Setup and grade-entry forms_ | System Setup / Faculty | CRUD for departments, programmes, students, faculty, admin staff, courses and grades |
+| Form                | Opened from                                      | What it does                                                                                                               |
+| ------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `frmLogin`          | Start-up                                         | Email + password check (SHA-256), loads the user's role                                                                    |
+| `frmMain`           | After login                                      | MDI main window; menus shown/hidden by role                                                                                |
+| `frmFees`           | Administration / Student                         | Fees and payments CRUD, outstanding balance, clearance status                                                              |
+| `frmRegistration`   | Administration / Student                         | Register and drop courses with clearance, date, seat and prerequisite checks                                               |
+| `frmStanding`       | Administration / Faculty / Student               | Semester GPA, CGPA, Dean's List and probation                                                                              |
+| `frmTranscript`     | Reports / Student                                | Transcript by semester; save as .txt or print to PDF                                                                       |
+| `frmGraduatingList` | Reports                                          | Qualified students with credits, CGPA and class of degree; export to CSV                                                   |
+| `frmDepartments`    | System Setup                                     | Departments CRUD; delete blocked while programmes or courses use the department                                            |
+| `frmProgrammes`     | System Setup                                     | Programmes CRUD with duration and credits needed to graduate                                                               |
+| `frmCourses`        | System Setup                                     | Course catalogue CRUD, Active flag, and each course's prerequisites; deleting a course with registered students is refused |
+| `frmSemesters`      | System Setup                                     | Semester dates and registration windows; marks the current semester                                                        |
+| `frmOfferings`      | System Setup                                     | Which courses run in each semester, the lecturer and the capacity                                                          |
+| `frmStudents`       | System Setup                                     | Student records and their login (person + student + users saved in one transaction)                                        |
+| `frmFacultyRecords` | System Setup                                     | Faculty records, department, rank and login                                                                                |
+| `frmAdminStaff`     | System Setup                                     | Admin staff records and login; you cannot delete your own account                                                          |
+| `frmGrades`         | Faculty → Enter Grades / Administration → Grades | Assign, update and delete grades; faculty see only the offerings they teach, admin staff see all                           |
 
 ---
 
@@ -97,15 +106,15 @@ The current registration semester is **Semester 2 2026/2027**. Its registration 
 
 Permissions are applied twice. The main window hides menus by role, and each form checks the role again before allowing edits.
 
-| Feature | Student | Faculty | Admin staff |
-|---|---|---|---|
-| Records setup (people, departments, programmes, courses) | – | – | Full CRUD |
-| Grade entry | – | Own courses | – |
-| Fees and payments | View own | – | Full CRUD |
-| Course registration | Own, only when cleared | – | Any student |
-| Academic standing | Preview own | View report | Calculate and save |
-| Transcript | Own | – | Any student |
-| Graduating list | – | – | Generate and export |
+| Feature                                                                                               | Student                | Faculty     | Admin staff         |
+| ----------------------------------------------------------------------------------------------------- | ---------------------- | ----------- | ------------------- |
+| System Setup (departments, programmes, courses, semesters, offerings, students, faculty, admin staff) | –                      | –           | Full CRUD           |
+| Grade entry                                                                                           | –                      | Own courses | All courses         |
+| Fees and payments                                                                                     | View own               | –           | Full CRUD           |
+| Course registration                                                                                   | Own, only when cleared | –           | Any student         |
+| Academic standing                                                                                     | Preview own            | View report | Calculate and save  |
+| Transcript                                                                                            | Own                    | –           | Any student         |
+| Graduating list                                                                                       | –                      | –           | Generate and export |
 
 ---
 
@@ -147,17 +156,25 @@ C:\xampp\mysql\bin\mysql.exe -u root < data\uarms_backup.sql
 
 ## Team
 
-| Member | Area |
-|---|---|
-| Member 1 – _name_ | System design, UML diagrams, core entity classes |
-| Member 2 – _name_ | Courses, semesters, registration, grades, menus and integration |
+| Member            | Area                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------ |
+| Member 1 – _name_ | System design, UML diagrams, core entity classes                                     |
+| Member 2 – _name_ | Courses, semesters, registration, grades, menus and integration                      |
 | Member 3 – _name_ | MySQL database, CRUD, fees and clearance, GPA/standing, transcripts, graduating list |
+
+## Trying the System Setup forms
+
+Log in as admin and open **System Setup**:
+
+1. **Students → Add:** e.g. Kofi Adjei, ID `ASH1005`, programme BSc Computer Science, password `student123`. He can then log in as `kofi.adjei@uarms.edu`.
+2. **Courses:** click **CS111** and press **Delete**. MySQL refuses because students are registered (foreign key `ON DELETE RESTRICT`), and the app explains why and suggests unticking **Active** instead.
+3. **Course Offerings:** add a course to the current semester so students can register for it.
 
 ## Troubleshooting
 
-| Problem | Fix |
-|---|---|
-| "Failed to connect to the database" | Start MySQL in XAMPP; check the connection string in `Db.h` |
-| `MySql: is not a namespace` when building | Re-add the `MySql.Data` reference (Quick start step 4) |
-| Designer shows an error when opening a form | Close and reopen Visual Studio, then rebuild |
-| Registration says the window is closed | Mark a semester with an open registration window as current: `UPDATE semester SET isCurrent = (semesterId = 3);` and check its `regOpenDate`/`regCloseDate` |
+| Problem                                     | Fix                                                                                                                                                         |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Failed to connect to the database"         | Start MySQL in XAMPP; check the connection string in `Db.h`                                                                                                 |
+| `MySql: is not a namespace` when building   | Re-add the `MySql.Data` reference (Quick start step 4)                                                                                                      |
+| Designer shows an error when opening a form | Close and reopen Visual Studio, then rebuild                                                                                                                |
+| Registration says the window is closed      | Mark a semester with an open registration window as current: `UPDATE semester SET isCurrent = (semesterId = 3);` and check its `regOpenDate`/`regCloseDate` |

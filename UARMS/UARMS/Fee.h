@@ -1,7 +1,7 @@
 #pragma once
-// One bill charged to a student. UML class: Fee.
-// amountPaid = SUM of the payment rows for this fee, so payments are the source of truth.
-// TODO: Extending later to have a bill for each semester, rather than a single bill for the entire program.
+// Represents a fee charged to a student.
+// amountPaid comes from the payment rows linked to this fee.
+// A later version could split fees by semester instead of charging for the whole programme.
 #include <string>
 #include <vector>
 
@@ -11,7 +11,7 @@ private:
     std::string studentId;
     double amountDue;
     double amountPaid;
-    std::string paymentStatus;   // PAID, PARTIAL or UNPAID
+    std::string paymentStatus;   // Paid, partial or unpaid.
 
     void refreshStatus();
 
@@ -26,10 +26,10 @@ public:
     std::string getPaymentStatus() const;
 
     void recordPayment(double amount);
-    double calculateBalance() const;   // amountDue - amountPaid
-    bool checkClearance() const;       // true when this fee is fully paid
+    double calculateBalance() const;   // Amount due minus amount paid.
+    bool checkClearance() const;       // True if this fee is fully paid.
 
-    // A student is cleared when the total balance of ALL their fees is zero or less.
+    // The student is cleared when the total balance across all fees is zero or less.
     static double totalBalance(const std::vector<Fee>& fees);
     static bool isStudentCleared(const std::vector<Fee>& fees);
 };

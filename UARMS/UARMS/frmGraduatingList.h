@@ -25,7 +25,6 @@ namespace UARMS {
 			InitializeComponent();
 			Theme::ApplyDialog(this, "Students who qualify to graduate, with CGPA and class");
 			//
-			//TODO: Add the constructor code here
 			//
 			currentUser = user;
 			lastResult = nullptr;
@@ -86,7 +85,7 @@ namespace UARMS {
 			catch (Exception^ ex) { ShowError(ex); }
 		}
 
-		// studentId -> row numbers of that student's rows in the table
+		// Stores the table row numbers for each student ID.
 		Dictionary<String^, List<int>^>^ GroupRowsByStudent(DataTable^ dt) {
 			Dictionary<String^, List<int>^>^ groups = gcnew Dictionary<String^, List<int>^>();
 			for (int i = 0; i < dt->Rows->Count; i++) {
@@ -107,14 +106,14 @@ namespace UARMS {
 			int programmeId = Convert::ToInt32(cboProgramme->SelectedValue);
 			StandingRules rules = LoadStandingRules();
 
-			// 1. Active students (with each programme's required credits)
+			// 1. Active students and the credits needed for each programme.
 			DataTable^ students = Db::GetTable(ProgrammeCommand(
 				"SELECT s.studentId, CONCAT(p.firstName, ' ', p.lastName) AS name, pr.programmeName, pr.requiredCredits "
 				"FROM student s JOIN person p ON p.personId = s.personId "
 				"JOIN programme pr ON pr.programmeId = s.programmeId "
 				"WHERE s.status = 'ACTIVE' AND (@prog = 0 OR s.programmeId = @prog) ORDER BY s.studentId", programmeId));
 
-			// 2. All their graded courses, in one query
+			// 2. All graded courses for those students.
 			DataTable^ graded = Db::GetTable(ProgrammeCommand(
 				"SELECT r.studentId, c.creditHours, g.score FROM registration r "
 				"JOIN student s ON s.studentId = r.studentId "
@@ -123,7 +122,7 @@ namespace UARMS {
 				"JOIN grade g ON g.registrationId = r.registrationId "
 				"WHERE r.status <> 'DROPPED' AND s.status = 'ACTIVE' AND (@prog = 0 OR s.programmeId = @prog)", programmeId));
 
-			// 3. All their fees, in one query
+			// 3. All fees for those students.
 			DataTable^ fees = Db::GetTable(ProgrammeCommand(
 				"SELECT v.studentId, v.feeId, v.amountDue, v.amountPaid FROM v_fee_status v "
 				"JOIN student s ON s.studentId = v.studentId "

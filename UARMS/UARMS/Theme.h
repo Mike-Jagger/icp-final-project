@@ -1,10 +1,8 @@
 #pragma once
-// Theme.h  (Member 3) - LOOKS ONLY.
-// Colours, fonts, flat buttons, grid styling, a header band on each dialog,
-// and a styled menu + welcome screen on the main window.
-// It never reads or writes data and never changes what a button does.
+// Applies the shared colours and styles used throughout the app.
+// This file only changes how the forms look.
 //
-// Usage (already added to every form's constructor, right after InitializeComponent()):
+// Called from each form's constructor, just after InitializeComponent():
 //     Theme::ApplyDialog(this, "Subtitle text");                 // most forms
 //     Theme::ApplyDialog(this, "UARMS", "Subtitle", false);       // login (fixed title)
 //     Theme::ApplyMain(this, menuStrip1, fullName, roleName);     // main window
@@ -14,7 +12,7 @@ namespace UARMS {
     using namespace System::Drawing;
     using namespace System::Windows::Forms;
 
-    // ---------- Colour palette (change these to re-colour the whole app) ----------
+    // Main colour palette
     public ref class Palette abstract sealed {
     public:
         static Color Primary() { return Color::FromArgb(122, 31, 43); }   // maroon
@@ -38,18 +36,18 @@ namespace UARMS {
         static Color DisabledText() { return Color::FromArgb(156, 163, 175); }
     };
 
-    // ---------- Menu colours for the main window ----------
+    // Colours used in the main menu
     public ref class MenuColors : public ProfessionalColorTable {
     public:
-        property Color MenuStripGradientBegin { virtual Color get() override { return Palette::Primary(); } }
-        property Color MenuStripGradientEnd { virtual Color get() override { return Palette::Primary(); } }
-        property Color ToolStripDropDownBackground { virtual Color get() override { return Palette::Surface(); } }
-        property Color ImageMarginGradientBegin { virtual Color get() override { return Palette::Surface(); } }
-        property Color ImageMarginGradientMiddle { virtual Color get() override { return Palette::Surface(); } }
-        property Color ImageMarginGradientEnd { virtual Color get() override { return Palette::Surface(); } }
-        property Color MenuBorder { virtual Color get() override { return Palette::Border(); } }
-        property Color StatusStripGradientBegin { virtual Color get() override { return Palette::Surface(); } }
-        property Color StatusStripGradientEnd { virtual Color get() override { return Palette::Surface(); } }
+        property Color MenuStripGradientBegin{ virtual Color get() override { return Palette::Primary(); } }
+        property Color MenuStripGradientEnd{ virtual Color get() override { return Palette::Primary(); } }
+        property Color ToolStripDropDownBackground{ virtual Color get() override { return Palette::Surface(); } }
+        property Color ImageMarginGradientBegin{ virtual Color get() override { return Palette::Surface(); } }
+        property Color ImageMarginGradientMiddle{ virtual Color get() override { return Palette::Surface(); } }
+        property Color ImageMarginGradientEnd{ virtual Color get() override { return Palette::Surface(); } }
+        property Color MenuBorder{ virtual Color get() override { return Palette::Border(); } }
+        property Color StatusStripGradientBegin{ virtual Color get() override { return Palette::Surface(); } }
+        property Color StatusStripGradientEnd{ virtual Color get() override { return Palette::Surface(); } }
     };
 
     public ref class MenuRenderer : public ToolStripProfessionalRenderer {
@@ -97,7 +95,7 @@ namespace UARMS {
         }
     };
 
-    // ---------- Keeps a dialog's header title in sync with the form's Text ----------
+    // Keeps the dialog header title up to date.
     public ref class HeaderTitleBinder {
     public:
         Label^ titleLabel;
@@ -107,7 +105,7 @@ namespace UARMS {
         }
     };
 
-    // ---------- Draws the welcome message on the empty main window ----------
+    // Draws the welcome message in the main window.
     public ref class WelcomePainter {
     public:
         String^ fullName;
@@ -156,7 +154,7 @@ namespace UARMS {
         }
     };
 
-    // ---------- The theme itself ----------
+    // Shared theme methods
     public ref class Theme abstract sealed {
     public:
         // Any dialog form: header band + styles for every control on it.
@@ -181,12 +179,12 @@ namespace UARMS {
             menu->Renderer = gcnew MenuRenderer();
             menu->Font = gcnew System::Drawing::Font(L"Segoe UI", 10.5F);
             menu->Padding = System::Windows::Forms::Padding(10, 6, 0, 6);
-            for each (ToolStripItem ^ item in menu->Items) {
+            for each(ToolStripItem ^ item in menu->Items) {
                 item->ForeColor = Color::White;
                 item->Padding = System::Windows::Forms::Padding(8, 2, 8, 2);
                 ToolStripMenuItem^ top = dynamic_cast<ToolStripMenuItem^>(item);
                 if (top == nullptr) continue;
-                for each (ToolStripItem ^ child in top->DropDownItems) {
+                for each(ToolStripItem ^ child in top->DropDownItems) {
                     child->ForeColor = Palette::Ink();
                     child->Padding = System::Windows::Forms::Padding(4, 6, 4, 6);
                 }
@@ -194,7 +192,7 @@ namespace UARMS {
 
             // Welcome text painted on the grey MDI area
             WelcomePainter^ painter = gcnew WelcomePainter(fullName, roleName);
-            for each (Control ^ c in form->Controls) {
+            for each(Control ^ c in form->Controls) {
                 MdiClient^ mdi = dynamic_cast<MdiClient^>(c);
                 if (mdi == nullptr) continue;
                 mdi->BackColor = Palette::Page();
@@ -228,7 +226,7 @@ namespace UARMS {
         }
 
         static void StyleControls(Control::ControlCollection^ controls) {
-            for each (Control ^ c in controls) {
+            for each(Control ^ c in controls) {
                 if (dynamic_cast<Button^>(c) != nullptr) {
                     Button^ b = safe_cast<Button^>(c);
                     b->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
@@ -277,14 +275,14 @@ namespace UARMS {
         static bool IsSecondaryButton(String^ name) {
             return name->Equals("btnClose") || name->Equals("btnCancel") || name->StartsWith("btnUpdate") ||
                 name->Equals("btnSave") || name->Equals("btnPrint") || name->Equals("btnExport") ||
-                name->Equals("btnShowReport") || name->Equals("btnCalculateAll");
+                name->Equals("btnShowReport") || name->Equals("btnCalculateAll") || name->Equals("btnClear");
         }
 
         static bool IsDangerButton(String^ name) {
             return name->Contains("Delete") || name->Contains("Drop");
         }
 
-        // Colours a button by its role: primary (maroon), secondary (white) or danger (red outline).
+        // Applies the button style based on its role.
         static void PaintButton(Button^ b) {
             String^ name = b->Name;
             if (!b->Enabled) {
@@ -352,7 +350,7 @@ namespace UARMS {
             g->RowTemplate->Height = (int)(cellFont->Height * 1.8);
         }
 
-        // Maroon band across the top of a dialog with a title and subtitle.
+        // Draws the coloured header band and title at the top of a dialog.
         // Existing controls are moved down by the band's height, so nothing overlaps.
         static void AddHeader(Form^ form, String^ title, String^ subtitle, bool followFormText) {
             System::Drawing::Font^ titleFont = UiFontSemibold(15.0F);
@@ -362,7 +360,7 @@ namespace UARMS {
             int accentHeight = 3;
             int height = top + titleFont->Height + subFont->Height + top + accentHeight;
 
-            for each (Control ^ c in form->Controls) {
+            for each(Control ^ c in form->Controls) {
                 c->Top += height;
             }
             form->ClientSize = System::Drawing::Size(form->ClientSize.Width, form->ClientSize.Height + height);

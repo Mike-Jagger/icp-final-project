@@ -1,5 +1,5 @@
 #pragma once
-// The logged-in user. Filled by frmLogin and passed to every form.
+// Details for the currently logged-in user.
 
 namespace UARMS {
     using namespace System;

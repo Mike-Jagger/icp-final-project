@@ -1,5 +1,3 @@
-// File: src/models/Grade.cpp
-// Folder: src/models/
 
 #include "Grade.h"
 #include <iostream>

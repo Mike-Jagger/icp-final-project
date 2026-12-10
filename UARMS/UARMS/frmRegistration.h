@@ -24,7 +24,6 @@ namespace UARMS {
 			InitializeComponent();
 			Theme::ApplyDialog(this, "Register or drop courses for the current semester");
 			//
-			//TODO: Add the constructor code here
 			//
 			currentUser = user;
 			loading = false;
@@ -89,7 +88,7 @@ namespace UARMS {
 			return cboStudent->SelectedValue->ToString();
 		}
 
-		// CHECK REGISTRATION DATES - decided by Member 2's Semester class.
+		// Check that registration is open for the selected semester.
 		bool IsRegistrationWindowOpen() {
 			Semester semester(currentSemesterId, ToStd(semName), ToStd(semYear), "", "",
 				ToStd(regOpen), ToStd(regClose), true);
@@ -97,7 +96,7 @@ namespace UARMS {
 			return semester.isRegistrationOpen(ToStd(today));
 		}
 
-		// CHECK AVAILABLE SEATS - capacity minus students currently enrolled.
+		// Check whether there are seats left in the offering.
 		int SeatsLeft(int offeringId) {
 			MySqlCommand^ cmd = gcnew MySqlCommand(
 				"SELECT o.capacity - (SELECT COUNT(*) FROM registration r "
@@ -107,7 +106,7 @@ namespace UARMS {
 			return Convert::ToInt32(Db::Scalar(cmd));
 		}
 
-		// CHECK COURSE PREREQUISITES - decided by Member 2's Course class.
+		// Check that the student has completed all prerequisites.
 		bool PrerequisitesMet(String^ courseCode, const std::vector<std::string>& passed, String^% missingOut) {
 			missingOut = "";
 			MySqlCommand^ courseCmd = gcnew MySqlCommand(
@@ -123,7 +122,7 @@ namespace UARMS {
 				Convert::ToInt32(c["creditHours"]), Convert::ToInt32(c["level"]),
 				ToStd(c["departmentId"]->ToString()), Convert::ToBoolean(c["isActive"]));
 
-			// 2. Load its prerequisites from course_prerequisite
+			// 2. Load the course prerequisites.
 			MySqlCommand^ preCmd = gcnew MySqlCommand(
 				"SELECT prerequisiteCourseCode FROM course_prerequisite WHERE courseCode = @c");
 			preCmd->Parameters->AddWithValue("@c", courseCode);
@@ -459,7 +458,7 @@ namespace UARMS {
 				return;
 			}
 
-			// All checks passed: save
+			// All checks passed, so save the registration.
 			MySqlCommand^ cmd;
 			if (existing->Rows->Count > 0) {
 				// the student dropped this course earlier and is registering again

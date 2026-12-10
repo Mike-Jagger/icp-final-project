@@ -1,6 +1,6 @@
 #pragma once
 
-// Glue between MySQL and the native classes: Grade, Fee and AcademicStanding
+// Links the database results to the Grade, Fee and AcademicStanding classes.
 #include <vector>
 #include <string>
 #include "Interop.h"
@@ -16,7 +16,7 @@ namespace UARMS {
     using namespace System::Windows::Forms;
     using namespace MySql::Data::MySqlClient;
 
-    // Reads the thresholds from the settings table.
+    // Loads the academic thresholds from the settings table.
     inline StandingRules LoadStandingRules() {
         StandingRules rules;
         DataTable^ dt = Db::GetTable("SELECT settingKey, settingValue FROM settings");
@@ -34,7 +34,7 @@ namespace UARMS {
         return rules;
     }
 
-    // Every graded, not-dropped course of one student, oldest semester first.
+    // Gets all graded courses for a student, starting with the oldest semester.
     inline DataTable^ GetGradedCourses(String^ studentId) {
         MySqlCommand^ cmd = gcnew MySqlCommand(
             "SELECT sem.semesterId, sem.name AS semesterName, sem.academicYear, sem.startDate, "
@@ -50,8 +50,8 @@ namespace UARMS {
         return Db::GetTable(cmd);
     }
 
-    // Turns a row (needs columns score and creditHours) into a CourseResult.
-    // The grade point comes from Member 2's Grade class, so there is one grading scale in the system.
+    // Builds a CourseResult from a row containing score and creditHours.
+    // The grade point is taken from the Grade class so the app uses one grading scale.
     inline CourseResult MakeResult(DataRow^ row) {
         Grade grade(0, 0, Convert::ToDouble(row["score"]), "", "");
         CourseResult result;
@@ -70,7 +70,7 @@ namespace UARMS {
         return grade.getGradePoint();
     }
 
-    // Course codes the student has PASSED (grade point above 0). Used for prerequisite checks.
+    // Gets the course codes passed by the student (grade point above 0).
     inline std::vector<std::string> GetPassedCourseCodes(String^ studentId) {
         std::vector<std::string> passed;
         DataTable^ dt = GetGradedCourses(studentId);
@@ -82,7 +82,7 @@ namespace UARMS {
         return passed;
     }
 
-    // Financial clearance from fee + payment, decided by the Fee class.
+    // Checks whether the student has cleared their fees.
     inline bool IsFinanciallyCleared(String^ studentId, double% balanceOut) {
         MySqlCommand^ cmd = gcnew MySqlCommand(
             "SELECT feeId, amountDue, amountPaid FROM v_fee_status WHERE studentId = @id");
@@ -98,7 +98,7 @@ namespace UARMS {
         return Fee::isStudentCleared(fees);
     }
 
-    // Students for a ComboBox. A student sees only themself; staff see everyone.
+    // Gets students for a ComboBox. Students see only themselves; staff see everyone.
     inline DataTable^ GetStudentList(User^ user) {
         MySqlCommand^ cmd = gcnew MySqlCommand();
         String^ sql = "SELECT s.studentId, CONCAT(s.studentId, ' - ', p.firstName, ' ', p.lastName) AS label "
@@ -111,7 +111,7 @@ namespace UARMS {
         return Db::GetTable(cmd);
     }
 
-    // Fills a ComboBox from a DataTable (members are set BEFORE DataSource to avoid wrong values).
+    // Fills a ComboBox from a DataTable. Display and value members are set first.
     inline void BindCombo(ComboBox^ combo, DataTable^ dt, String^ displayColumn, String^ valueColumn) {
         combo->DataSource = nullptr;
         combo->DisplayMember = displayColumn;
@@ -119,7 +119,7 @@ namespace UARMS {
         combo->DataSource = dt;
     }
 
-    // Text for money values, e.g. 15,000.00
+    // Formats money values, for example 15,000.00.
     inline String^ Money(double amount) {
         return String::Format("{0:N2}", amount);
     }

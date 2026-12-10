@@ -26,7 +26,6 @@ namespace UARMS {
 			InitializeComponent();
 			Theme::ApplyDialog(this, "UARMS", "University Academic Record Management System", false);
 			//
-			//TODO: Add the constructor code here
 			//
 
 			user = gcnew User();

@@ -24,7 +24,6 @@ namespace UARMS {
 			InitializeComponent();
 			Theme::ApplyDialog(this, "Bills, payments and financial clearance");
 			//
-			//TODO: Add the constructor code here
 			//
 			currentUser = user;
 			selectedFeeId = 0;
@@ -146,7 +145,7 @@ namespace UARMS {
 			   return cboStudent->SelectedValue->ToString();
 		   }
 
-		   // Fills the fees grid and works out balance + clearance with the Fee class.
+		   // Fills the fees grid and uses Fee to work out balances and clearance.
 		   void LoadFees() {
 			   selectedFeeId = 0;
 			   selectedPaymentId = 0;
@@ -165,7 +164,7 @@ namespace UARMS {
 			   dgvFees->DataSource = dt;
 			   if (dgvFees->Columns->Contains("SemesterID")) dgvFees->Columns["SemesterID"]->Visible = false;
 
-			   // UML Fee: calculateBalance() and checkClearance()
+			   // Use Fee to calculate the balance and check clearance.
 			   std::vector<Fee> fees;
 			   for each (DataRow ^ row in dt->Rows) {
 				   fees.push_back(Fee(Convert::ToInt32(row["FeeID"]), ToStd(studentId),
@@ -699,7 +698,7 @@ namespace UARMS {
 			cmd->Parameters->AddWithValue("@by", currentUser->email);   // audit: who recorded it
 			Db::Execute(cmd);
 
-			fee.recordPayment(amount);   // UML Fee: status after this payment
+			fee.recordPayment(amount);   // Update the payment status too.
 			MessageBox::Show("Payment recorded. This fee is now " + ToNet(fee.getPaymentStatus()) + ".");
 			LoadFees();
 		}

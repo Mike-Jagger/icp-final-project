@@ -32,7 +32,7 @@ double Fee::calculateBalance() const {
 }
 
 bool Fee::checkClearance() const {
-    return calculateBalance() <= 0.005;   // tolerance for rounding of money values
+    return calculateBalance() <= 0.005;   // Small allowance for rounding.
 }
 
 double Fee::totalBalance(const std::vector<Fee>& fees) {

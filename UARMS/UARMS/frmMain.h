@@ -6,6 +6,15 @@
 #include "frmStanding.h"
 #include "frmTranscript.h"
 #include "frmGraduatingList.h"
+#include "frmDepartments.h"
+#include "frmProgrammes.h"
+#include "frmCourses.h"
+#include "frmSemesters.h"
+#include "frmOfferings.h"
+#include "frmStudents.h"
+#include "frmFacultyRecords.h"
+#include "frmAdminStaff.h"
+#include "frmGrades.h"
 
 namespace UARMS {
 
@@ -26,7 +35,6 @@ namespace UARMS {
 		{
 			InitializeComponent();
 			//
-			//TODO: Add the constructor code here
 			//
 
 			currentUser = user;
@@ -54,6 +62,8 @@ namespace UARMS {
 	private: System::Windows::Forms::ToolStripMenuItem^ mnuMyTranscript;
 	private: System::Windows::Forms::ToolStripMenuItem^ mnuFaculty;
 	private: System::Windows::Forms::ToolStripMenuItem^ mnuFacultyStanding;
+	private: System::Windows::Forms::ToolStripMenuItem^ mnuGradeEntry;
+	private: System::Windows::Forms::ToolStripMenuItem^ mnuGrades;
 	private: System::Windows::Forms::ToolStripMenuItem^ mnuAdministration;
 	private: System::Windows::Forms::ToolStripMenuItem^ mnuFees;
 	private: System::Windows::Forms::ToolStripMenuItem^ mnuRegistration;
@@ -62,6 +72,14 @@ namespace UARMS {
 	private: System::Windows::Forms::ToolStripMenuItem^ mnuTranscripts;
 	private: System::Windows::Forms::ToolStripMenuItem^ mnuGraduatingList;
 	private: System::Windows::Forms::ToolStripMenuItem^ mnuSystemSetup;
+	private: System::Windows::Forms::ToolStripMenuItem^ mnuSetupDepartments;
+	private: System::Windows::Forms::ToolStripMenuItem^ mnuSetupProgrammes;
+	private: System::Windows::Forms::ToolStripMenuItem^ mnuSetupCourses;
+	private: System::Windows::Forms::ToolStripMenuItem^ mnuSetupSemesters;
+	private: System::Windows::Forms::ToolStripMenuItem^ mnuSetupOfferings;
+	private: System::Windows::Forms::ToolStripMenuItem^ mnuSetupStudents;
+	private: System::Windows::Forms::ToolStripMenuItem^ mnuSetupFaculty;
+	private: System::Windows::Forms::ToolStripMenuItem^ mnuSetupAdminStaff;
 	private: System::Windows::Forms::ContextMenuStrip^ contextMenuStrip1;
 	private: System::ComponentModel::IContainer^ components;
 
@@ -100,15 +118,25 @@ namespace UARMS {
 			this->mnuMyStanding = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->mnuMyTranscript = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->mnuFaculty = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->mnuGradeEntry = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->mnuFacultyStanding = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->mnuAdministration = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->mnuFees = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->mnuRegistration = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->mnuGrades = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->mnuStanding = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->mnuReports = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->mnuTranscripts = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->mnuGraduatingList = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->mnuSystemSetup = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->mnuSetupDepartments = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->mnuSetupProgrammes = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->mnuSetupCourses = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->mnuSetupSemesters = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->mnuSetupOfferings = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->mnuSetupStudents = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->mnuSetupFaculty = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->mnuSetupAdminStaff = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->contextMenuStrip1 = (gcnew System::Windows::Forms::ContextMenuStrip(this->components));
 			this->menuStrip1->SuspendLayout();
 			this->SuspendLayout();
@@ -122,7 +150,7 @@ namespace UARMS {
 			});
 			this->menuStrip1->Location = System::Drawing::Point(0, 0);
 			this->menuStrip1->Name = L"menuStrip1";
-			this->menuStrip1->Size = System::Drawing::Size(797, 28);
+			this->menuStrip1->Size = System::Drawing::Size(1100, 28);
 			this->menuStrip1->TabIndex = 1;
 			this->menuStrip1->Text = L"menuStrip1";
 			// 
@@ -166,10 +194,20 @@ namespace UARMS {
 			// 
 			// mnuFaculty
 			// 
-			this->mnuFaculty->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->mnuFacultyStanding });
+			this->mnuFaculty->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(2) {
+				this->mnuGradeEntry,
+					this->mnuFacultyStanding
+			});
 			this->mnuFaculty->Name = L"mnuFaculty";
 			this->mnuFaculty->Size = System::Drawing::Size(68, 24);
 			this->mnuFaculty->Text = L"Faculty";
+			// 
+			// mnuGradeEntry
+			// 
+			this->mnuGradeEntry->Name = L"mnuGradeEntry";
+			this->mnuGradeEntry->Size = System::Drawing::Size(270, 26);
+			this->mnuGradeEntry->Text = L"Enter Grades";
+			this->mnuGradeEntry->Click += gcnew System::EventHandler(this, &frmMain::mnuGradeEntry_Click);
 			// 
 			// mnuFacultyStanding
 			// 
@@ -180,9 +218,9 @@ namespace UARMS {
 			// 
 			// mnuAdministration
 			// 
-			this->mnuAdministration->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(3) {
+			this->mnuAdministration->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(4) {
 				this->mnuFees,
-					this->mnuRegistration, this->mnuStanding
+					this->mnuRegistration, this->mnuGrades, this->mnuStanding
 			});
 			this->mnuAdministration->Name = L"mnuAdministration";
 			this->mnuAdministration->Size = System::Drawing::Size(121, 24);
@@ -201,6 +239,13 @@ namespace UARMS {
 			this->mnuRegistration->Size = System::Drawing::Size(276, 26);
 			this->mnuRegistration->Text = L"Student Course Registration";
 			this->mnuRegistration->Click += gcnew System::EventHandler(this, &frmMain::mnuRegistration_Click);
+			// 
+			// mnuGrades
+			// 
+			this->mnuGrades->Name = L"mnuGrades";
+			this->mnuGrades->Size = System::Drawing::Size(276, 26);
+			this->mnuGrades->Text = L"Grades";
+			this->mnuGrades->Click += gcnew System::EventHandler(this, &frmMain::mnuGrades_Click);
 			// 
 			// mnuStanding
 			// 
@@ -222,22 +267,83 @@ namespace UARMS {
 			// mnuTranscripts
 			// 
 			this->mnuTranscripts->Name = L"mnuTranscripts";
-			this->mnuTranscripts->Size = System::Drawing::Size(192, 26);
+			this->mnuTranscripts->Size = System::Drawing::Size(224, 26);
 			this->mnuTranscripts->Text = L"Transcripts";
 			this->mnuTranscripts->Click += gcnew System::EventHandler(this, &frmMain::mnuTranscripts_Click);
 			// 
 			// mnuGraduatingList
 			// 
 			this->mnuGraduatingList->Name = L"mnuGraduatingList";
-			this->mnuGraduatingList->Size = System::Drawing::Size(192, 26);
+			this->mnuGraduatingList->Size = System::Drawing::Size(224, 26);
 			this->mnuGraduatingList->Text = L"Graduating List";
 			this->mnuGraduatingList->Click += gcnew System::EventHandler(this, &frmMain::mnuGraduatingList_Click);
 			// 
 			// mnuSystemSetup
 			// 
+			this->mnuSystemSetup->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(8) {
+				this->mnuSetupDepartments,
+					this->mnuSetupProgrammes, this->mnuSetupCourses, this->mnuSetupSemesters, this->mnuSetupOfferings, this->mnuSetupStudents, this->mnuSetupFaculty,
+					this->mnuSetupAdminStaff
+			});
 			this->mnuSystemSetup->Name = L"mnuSystemSetup";
 			this->mnuSystemSetup->Size = System::Drawing::Size(112, 24);
 			this->mnuSystemSetup->Text = L"System Setup";
+			// 
+			// mnuSetupDepartments
+			// 
+			this->mnuSetupDepartments->Name = L"mnuSetupDepartments";
+			this->mnuSetupDepartments->Size = System::Drawing::Size(202, 26);
+			this->mnuSetupDepartments->Text = L"Departments";
+			this->mnuSetupDepartments->Click += gcnew System::EventHandler(this, &frmMain::mnuSetupDepartments_Click);
+			// 
+			// mnuSetupProgrammes
+			// 
+			this->mnuSetupProgrammes->Name = L"mnuSetupProgrammes";
+			this->mnuSetupProgrammes->Size = System::Drawing::Size(202, 26);
+			this->mnuSetupProgrammes->Text = L"Programmes";
+			this->mnuSetupProgrammes->Click += gcnew System::EventHandler(this, &frmMain::mnuSetupProgrammes_Click);
+			// 
+			// mnuSetupCourses
+			// 
+			this->mnuSetupCourses->Name = L"mnuSetupCourses";
+			this->mnuSetupCourses->Size = System::Drawing::Size(202, 26);
+			this->mnuSetupCourses->Text = L"Courses";
+			this->mnuSetupCourses->Click += gcnew System::EventHandler(this, &frmMain::mnuSetupCourses_Click);
+			// 
+			// mnuSetupSemesters
+			// 
+			this->mnuSetupSemesters->Name = L"mnuSetupSemesters";
+			this->mnuSetupSemesters->Size = System::Drawing::Size(202, 26);
+			this->mnuSetupSemesters->Text = L"Semesters";
+			this->mnuSetupSemesters->Click += gcnew System::EventHandler(this, &frmMain::mnuSetupSemesters_Click);
+			// 
+			// mnuSetupOfferings
+			// 
+			this->mnuSetupOfferings->Name = L"mnuSetupOfferings";
+			this->mnuSetupOfferings->Size = System::Drawing::Size(202, 26);
+			this->mnuSetupOfferings->Text = L"Course Offerings";
+			this->mnuSetupOfferings->Click += gcnew System::EventHandler(this, &frmMain::mnuSetupOfferings_Click);
+			// 
+			// mnuSetupStudents
+			// 
+			this->mnuSetupStudents->Name = L"mnuSetupStudents";
+			this->mnuSetupStudents->Size = System::Drawing::Size(202, 26);
+			this->mnuSetupStudents->Text = L"Students";
+			this->mnuSetupStudents->Click += gcnew System::EventHandler(this, &frmMain::mnuSetupStudents_Click);
+			// 
+			// mnuSetupFaculty
+			// 
+			this->mnuSetupFaculty->Name = L"mnuSetupFaculty";
+			this->mnuSetupFaculty->Size = System::Drawing::Size(202, 26);
+			this->mnuSetupFaculty->Text = L"Faculty";
+			this->mnuSetupFaculty->Click += gcnew System::EventHandler(this, &frmMain::mnuSetupFaculty_Click);
+			// 
+			// mnuSetupAdminStaff
+			// 
+			this->mnuSetupAdminStaff->Name = L"mnuSetupAdminStaff";
+			this->mnuSetupAdminStaff->Size = System::Drawing::Size(202, 26);
+			this->mnuSetupAdminStaff->Text = L"Admin Staff";
+			this->mnuSetupAdminStaff->Click += gcnew System::EventHandler(this, &frmMain::mnuSetupAdminStaff_Click);
 			// 
 			// contextMenuStrip1
 			// 
@@ -289,7 +395,8 @@ namespace UARMS {
 		frm->ShowDialog();
 	}
 	private: System::Void mnuMyStanding_Click(System::Object^ sender, System::EventArgs^ e) {
-
+		frmStanding^ frm = gcnew frmStanding(currentUser);
+		frm->ShowDialog();
 	}
 	private: System::Void mnuFacultyStanding_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmStanding^ frm = gcnew frmStanding(currentUser);
@@ -309,6 +416,46 @@ namespace UARMS {
 	}
 	private: System::Void mnuGraduatingList_Click(System::Object^ sender, System::EventArgs^ e) {
 		frmGraduatingList^ frm = gcnew frmGraduatingList(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuSetupDepartments_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmDepartments^ frm = gcnew frmDepartments(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuSetupProgrammes_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmProgrammes^ frm = gcnew frmProgrammes(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuSetupCourses_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmCourses^ frm = gcnew frmCourses(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuSetupSemesters_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmSemesters^ frm = gcnew frmSemesters(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuSetupOfferings_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmOfferings^ frm = gcnew frmOfferings(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuSetupStudents_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmStudents^ frm = gcnew frmStudents(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuSetupFaculty_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmFacultyRecords^ frm = gcnew frmFacultyRecords(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuSetupAdminStaff_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmAdminStaff^ frm = gcnew frmAdminStaff(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuGradeEntry_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmGrades^ frm = gcnew frmGrades(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuGrades_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmGrades^ frm = gcnew frmGrades(currentUser);
 		frm->ShowDialog();
 	}
 	};

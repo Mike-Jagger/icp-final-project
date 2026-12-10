@@ -1,12 +1,9 @@
 #ifndef COURSE_H
 #define COURSE_H
-//header file contains just definitions, implementations not present yet. 
 #include <string>
 #include <vector>
 
-//the course class 
 class Course {
-  //members are courseCode, title description, creditHours, level, departmentid, isactive and prerequisites. 
 private:
     std::string courseCode;
     std::string title;
@@ -18,11 +15,9 @@ private:
     std::vector<std::string> prerequisites;
 
 public:
-    Course();  
-    //constructors use references for more efficiency. 
+    Course();
     Course(const std::string& code, const std::string& courseTitle, const std::string& desc, int credits, int courseLevel, const std::string& deptId, bool active = true);
 
-           //setters and getters made const so changing is not possible. 
     std::string getCourseCode() const;
     std::string getTitle() const;
     std::string getDescription() const;

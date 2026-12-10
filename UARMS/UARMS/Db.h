@@ -1,6 +1,6 @@
 #pragma once
 
-// One place for the MySQL connection string and the three ways the app talks to MySQL.
+// Handles MySQL connections and the basic query operations used by the app.
 
 namespace UARMS {
     using namespace System;
@@ -13,7 +13,7 @@ namespace UARMS {
             return "datasource=localhost; port=3306; username=root; password=; database=uarms";
         }
 
-        // SELECT -> DataTable (for DataGridViews, ComboBoxes and loops)
+        // Run a SELECT and return the rows as a DataTable.
         static DataTable^ GetTable(MySqlCommand^ cmd) {
             MySqlConnection^ conn = gcnew MySqlConnection(ConnectionString());
             try {
@@ -28,12 +28,12 @@ namespace UARMS {
             }
         }
 
-        // Shortcut for SELECTs that have no parameters
+        // Shortcut for a SELECT with no parameters.
         static DataTable^ GetTable(String^ sql) {
             return GetTable(gcnew MySqlCommand(sql));
         }
 
-        // INSERT / UPDATE / DELETE -> number of rows changed
+        // Run INSERT, UPDATE or DELETE and return the affected row count.
         static int Execute(MySqlCommand^ cmd) {
             MySqlConnection^ conn = gcnew MySqlConnection(ConnectionString());
             try {
@@ -46,7 +46,30 @@ namespace UARMS {
             }
         }
 
-        // SELECT one value (COUNT, SUM ...) -> Object^ (may be DBNull)
+        // Run several commands as one transaction.
+        // This is useful for records that need updates in multiple tables.
+        static void ExecuteAll(System::Collections::Generic::List<MySqlCommand^>^ commands) {
+            MySqlConnection^ conn = gcnew MySqlConnection(ConnectionString());
+            conn->Open();
+            MySqlTransaction^ tx = conn->BeginTransaction();
+            try {
+                for each(MySqlCommand ^ cmd in commands) {
+                    cmd->Connection = conn;
+                    cmd->Transaction = tx;
+                    cmd->ExecuteNonQuery();
+                }
+                tx->Commit();
+            }
+            catch (Exception^) {
+                tx->Rollback();
+                throw;
+            }
+            finally {
+                conn->Close();
+            }
+        }
+
+        // Run a query that returns one value, such as COUNT or SUM.
         static Object^ Scalar(MySqlCommand^ cmd) {
             MySqlConnection^ conn = gcnew MySqlConnection(ConnectionString());
             try {
