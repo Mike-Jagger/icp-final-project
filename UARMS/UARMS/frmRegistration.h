@@ -1,5 +1,6 @@
 #pragma once
 #include "AcademicService.h"
+#include "Theme.h"
 #include "Course.h"
 #include "Semester.h"
 
@@ -21,6 +22,7 @@ namespace UARMS {
 		frmRegistration(User^ user)
 		{
 			InitializeComponent();
+			Theme::ApplyDialog(this, "Register or drop courses for the current semester");
 			//
 			//TODO: Add the constructor code here
 			//
@@ -63,7 +65,7 @@ namespace UARMS {
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		User^ currentUser;
@@ -184,11 +186,11 @@ namespace UARMS {
 			double balance = 0;
 			if (IsFinanciallyCleared(studentId, balance)) {
 				lblClearance->Text = "Financial clearance: CLEARED";
-				lblClearance->ForeColor = Color::Green;
+				lblClearance->ForeColor = Palette::Success();
 			}
 			else {
 				lblClearance->Text = "Financial clearance: NOT CLEARED - balance GHS " + Money(balance) + ". Registration is blocked.";
-				lblClearance->ForeColor = Color::Red;
+				lblClearance->ForeColor = Palette::Danger();
 			}
 
 			MySqlCommand^ offerCmd = gcnew MySqlCommand(
@@ -239,9 +241,9 @@ namespace UARMS {
 			// lblStudent
 			// 
 			this->lblStudent->AutoSize = true;
-			this->lblStudent->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblStudent->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblStudent->Location = System::Drawing::Point(49, 31);
+			this->lblStudent->Location = System::Drawing::Point(32, 26);
 			this->lblStudent->Name = L"lblStudent";
 			this->lblStudent->Size = System::Drawing::Size(86, 25);
 			this->lblStudent->TabIndex = 0;
@@ -250,9 +252,9 @@ namespace UARMS {
 			// lblSemester
 			// 
 			this->lblSemester->AutoSize = true;
-			this->lblSemester->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->lblSemester->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblSemester->Location = System::Drawing::Point(50, 70);
+			this->lblSemester->Location = System::Drawing::Point(32, 74);
 			this->lblSemester->Name = L"lblSemester";
 			this->lblSemester->Size = System::Drawing::Size(108, 20);
 			this->lblSemester->TabIndex = 1;
@@ -261,9 +263,9 @@ namespace UARMS {
 			// lblClearance
 			// 
 			this->lblClearance->AutoSize = true;
-			this->lblClearance->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->lblClearance->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblClearance->Location = System::Drawing::Point(50, 104);
+			this->lblClearance->Location = System::Drawing::Point(32, 104);
 			this->lblClearance->Name = L"lblClearance";
 			this->lblClearance->Size = System::Drawing::Size(192, 20);
 			this->lblClearance->TabIndex = 2;
@@ -272,9 +274,9 @@ namespace UARMS {
 			// lblAvailable
 			// 
 			this->lblAvailable->AutoSize = true;
-			this->lblAvailable->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblAvailable->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblAvailable->Location = System::Drawing::Point(49, 159);
+			this->lblAvailable->Location = System::Drawing::Point(32, 150);
 			this->lblAvailable->Name = L"lblAvailable";
 			this->lblAvailable->Size = System::Drawing::Size(286, 25);
 			this->lblAvailable->TabIndex = 3;
@@ -282,12 +284,12 @@ namespace UARMS {
 			// 
 			// cboStudent
 			// 
-			this->cboStudent->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->cboStudent->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->cboStudent->FormattingEnabled = true;
-			this->cboStudent->Location = System::Drawing::Point(165, 31);
+			this->cboStudent->Location = System::Drawing::Point(128, 22);
 			this->cboStudent->Name = L"cboStudent";
-			this->cboStudent->Size = System::Drawing::Size(350, 33);
+			this->cboStudent->Size = System::Drawing::Size(440, 33);
 			this->cboStudent->TabIndex = 4;
 			this->cboStudent->SelectedIndexChanged += gcnew System::EventHandler(this, &frmRegistration::cboStudent_SelectedIndexChanged);
 			// 
@@ -296,23 +298,23 @@ namespace UARMS {
 			this->dgvOfferings->AllowUserToAddRows = false;
 			this->dgvOfferings->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvOfferings->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->dgvOfferings->Location = System::Drawing::Point(54, 187);
+			this->dgvOfferings->Location = System::Drawing::Point(32, 184);
 			this->dgvOfferings->MultiSelect = false;
 			this->dgvOfferings->Name = L"dgvOfferings";
 			this->dgvOfferings->ReadOnly = true;
 			this->dgvOfferings->RowHeadersWidth = 51;
 			this->dgvOfferings->RowTemplate->Height = 24;
 			this->dgvOfferings->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dgvOfferings->Size = System::Drawing::Size(676, 160);
+			this->dgvOfferings->Size = System::Drawing::Size(918, 176);
 			this->dgvOfferings->TabIndex = 5;
 			// 
 			// btnRegister
 			// 
-			this->btnRegister->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnRegister->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnRegister->Location = System::Drawing::Point(470, 353);
+			this->btnRegister->Location = System::Drawing::Point(690, 370);
 			this->btnRegister->Name = L"btnRegister";
-			this->btnRegister->Size = System::Drawing::Size(260, 36);
+			this->btnRegister->Size = System::Drawing::Size(260, 40);
 			this->btnRegister->TabIndex = 6;
 			this->btnRegister->Text = L"Register Selected Course";
 			this->btnRegister->UseVisualStyleBackColor = true;
@@ -321,9 +323,9 @@ namespace UARMS {
 			// lblMine
 			// 
 			this->lblMine->AutoSize = true;
-			this->lblMine->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblMine->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblMine->Location = System::Drawing::Point(49, 400);
+			this->lblMine->Location = System::Drawing::Point(32, 420);
 			this->lblMine->Name = L"lblMine";
 			this->lblMine->Size = System::Drawing::Size(299, 25);
 			this->lblMine->TabIndex = 7;
@@ -334,23 +336,23 @@ namespace UARMS {
 			this->dgvMyCourses->AllowUserToAddRows = false;
 			this->dgvMyCourses->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvMyCourses->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->dgvMyCourses->Location = System::Drawing::Point(54, 437);
+			this->dgvMyCourses->Location = System::Drawing::Point(32, 454);
 			this->dgvMyCourses->MultiSelect = false;
 			this->dgvMyCourses->Name = L"dgvMyCourses";
 			this->dgvMyCourses->ReadOnly = true;
 			this->dgvMyCourses->RowHeadersWidth = 51;
 			this->dgvMyCourses->RowTemplate->Height = 24;
 			this->dgvMyCourses->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dgvMyCourses->Size = System::Drawing::Size(676, 160);
+			this->dgvMyCourses->Size = System::Drawing::Size(918, 156);
 			this->dgvMyCourses->TabIndex = 8;
 			// 
 			// btnDrop
 			// 
-			this->btnDrop->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnDrop->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnDrop->Location = System::Drawing::Point(470, 605);
+			this->btnDrop->Location = System::Drawing::Point(550, 620);
 			this->btnDrop->Name = L"btnDrop";
-			this->btnDrop->Size = System::Drawing::Size(260, 36);
+			this->btnDrop->Size = System::Drawing::Size(260, 40);
 			this->btnDrop->TabIndex = 9;
 			this->btnDrop->Text = L"Drop Selected Course";
 			this->btnDrop->UseVisualStyleBackColor = true;
@@ -358,11 +360,11 @@ namespace UARMS {
 			// 
 			// btnClose
 			// 
-			this->btnClose->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnClose->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnClose->Location = System::Drawing::Point(797, 643);
+			this->btnClose->Location = System::Drawing::Point(830, 620);
 			this->btnClose->Name = L"btnClose";
-			this->btnClose->Size = System::Drawing::Size(158, 36);
+			this->btnClose->Size = System::Drawing::Size(120, 40);
 			this->btnClose->TabIndex = 10;
 			this->btnClose->Text = L"Close";
 			this->btnClose->UseVisualStyleBackColor = true;
@@ -372,7 +374,7 @@ namespace UARMS {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(982, 691);
+			this->ClientSize = System::Drawing::Size(982, 684);
 			this->Controls->Add(this->btnClose);
 			this->Controls->Add(this->btnDrop);
 			this->Controls->Add(this->dgvMyCourses);
@@ -401,114 +403,114 @@ namespace UARMS {
 		try { LoadForStudent(); }
 		catch (Exception^ ex) { ShowError(ex); }
 	}
-private: System::Void btnRegister_Click(System::Object^ sender, System::EventArgs^ e) {
-	String^ studentId = SelectedStudentId();
-	if (studentId->Length == 0) { Warn("Choose a student."); return; }
-	if (dgvOfferings->CurrentRow == nullptr) { Warn("Click a course in the available courses table first."); return; }
-	int offeringId = Convert::ToInt32(dgvOfferings->CurrentRow->Cells["OfferingID"]->Value);
-	String^ courseCode = dgvOfferings->CurrentRow->Cells["Course"]->Value->ToString();
+	private: System::Void btnRegister_Click(System::Object^ sender, System::EventArgs^ e) {
+		String^ studentId = SelectedStudentId();
+		if (studentId->Length == 0) { Warn("Choose a student."); return; }
+		if (dgvOfferings->CurrentRow == nullptr) { Warn("Click a course in the available courses table first."); return; }
+		int offeringId = Convert::ToInt32(dgvOfferings->CurrentRow->Cells["OfferingID"]->Value);
+		String^ courseCode = dgvOfferings->CurrentRow->Cells["Course"]->Value->ToString();
 
-	try {
-		// CHECK 1: financial clearance (Fee class). Not cleared = blocked, but can still view records.
-		double balance = 0;
-		if (!IsFinanciallyCleared(studentId, balance)) {
-			Warn("Registration blocked: outstanding fees of GHS " + Money(balance) +
-				".\nThe student can still view fees, standing and transcript.");
-			return;
-		}
+		try {
+			// CHECK 1: financial clearance (Fee class). Not cleared = blocked, but can still view records.
+			double balance = 0;
+			if (!IsFinanciallyCleared(studentId, balance)) {
+				Warn("Registration blocked: outstanding fees of GHS " + Money(balance) +
+					".\nThe student can still view fees, standing and transcript.");
+				return;
+			}
 
-		// CHECK 2: registration dates (Semester class)
-		if (!IsRegistrationWindowOpen()) {
-			Warn("Registration is closed. The window is " + regOpen + " to " + regClose + ".");
-			return;
-		}
+			// CHECK 2: registration dates (Semester class)
+			if (!IsRegistrationWindowOpen()) {
+				Warn("Registration is closed. The window is " + regOpen + " to " + regClose + ".");
+				return;
+			}
 
-		// CHECK 3: not already enrolled, and not already passed
-		MySqlCommand^ existingCmd = gcnew MySqlCommand(
-			"SELECT registrationId, status FROM registration WHERE studentId = @s AND offeringId = @o");
-		existingCmd->Parameters->AddWithValue("@s", studentId);
-		existingCmd->Parameters->AddWithValue("@o", offeringId);
-		DataTable^ existing = Db::GetTable(existingCmd);
-		if (existing->Rows->Count > 0) {
-			System::Collections::IEnumerator^ enumerator = existing->Rows->GetEnumerator();
-			if (enumerator->MoveNext()) {
-				DataRow^ firstRow = safe_cast<DataRow^>(enumerator->Current);
-				if (firstRow["status"]->ToString()->Equals("ENROLLED")) {
-					Warn("Already registered for " + courseCode + ".");
-					return;
+			// CHECK 3: not already enrolled, and not already passed
+			MySqlCommand^ existingCmd = gcnew MySqlCommand(
+				"SELECT registrationId, status FROM registration WHERE studentId = @s AND offeringId = @o");
+			existingCmd->Parameters->AddWithValue("@s", studentId);
+			existingCmd->Parameters->AddWithValue("@o", offeringId);
+			DataTable^ existing = Db::GetTable(existingCmd);
+			if (existing->Rows->Count > 0) {
+				System::Collections::IEnumerator^ enumerator = existing->Rows->GetEnumerator();
+				if (enumerator->MoveNext()) {
+					DataRow^ firstRow = safe_cast<DataRow^>(enumerator->Current);
+					if (firstRow["status"]->ToString()->Equals("ENROLLED")) {
+						Warn("Already registered for " + courseCode + ".");
+						return;
+					}
 				}
 			}
-		}
-		std::vector<std::string> passed = GetPassedCourseCodes(studentId);
-		for (const std::string& code : passed) {
-			if (code == ToStd(courseCode)) { Warn(courseCode + " has already been passed."); return; }
-		}
-
-		// CHECK 4: available seats
-		if (SeatsLeft(offeringId) <= 0) {
-			Warn(courseCode + " is full. No seats left.");
-			return;
-		}
-
-		// CHECK 5: prerequisites (Course class)
-		String^ missing = "";
-		if (!PrerequisitesMet(courseCode, passed, missing)) {
-			Warn("Prerequisites not met for " + courseCode + ". Still needed: " + missing);
-			return;
-		}
-
-		// All checks passed: save
-		MySqlCommand^ cmd;
-		if (existing->Rows->Count > 0) {
-			// the student dropped this course earlier and is registering again
-			cmd = gcnew MySqlCommand(
-				"UPDATE registration SET status = 'ENROLLED', registrationDate = CURDATE() WHERE registrationId = @r");
-			System::Collections::IEnumerator^ enumerator = existing->Rows->GetEnumerator();
-			if (enumerator->MoveNext()) {
-				DataRow^ firstRow = safe_cast<DataRow^>(enumerator->Current);
-				cmd->Parameters->AddWithValue("@r", firstRow["registrationId"]);
+			std::vector<std::string> passed = GetPassedCourseCodes(studentId);
+			for (const std::string& code : passed) {
+				if (code == ToStd(courseCode)) { Warn(courseCode + " has already been passed."); return; }
 			}
+
+			// CHECK 4: available seats
+			if (SeatsLeft(offeringId) <= 0) {
+				Warn(courseCode + " is full. No seats left.");
+				return;
+			}
+
+			// CHECK 5: prerequisites (Course class)
+			String^ missing = "";
+			if (!PrerequisitesMet(courseCode, passed, missing)) {
+				Warn("Prerequisites not met for " + courseCode + ". Still needed: " + missing);
+				return;
+			}
+
+			// All checks passed: save
+			MySqlCommand^ cmd;
+			if (existing->Rows->Count > 0) {
+				// the student dropped this course earlier and is registering again
+				cmd = gcnew MySqlCommand(
+					"UPDATE registration SET status = 'ENROLLED', registrationDate = CURDATE() WHERE registrationId = @r");
+				System::Collections::IEnumerator^ enumerator = existing->Rows->GetEnumerator();
+				if (enumerator->MoveNext()) {
+					DataRow^ firstRow = safe_cast<DataRow^>(enumerator->Current);
+					cmd->Parameters->AddWithValue("@r", firstRow["registrationId"]);
+				}
+			}
+			else {
+				cmd = gcnew MySqlCommand(
+					"INSERT INTO registration (studentId, offeringId, registrationDate, status) "
+					"VALUES (@s, @o, CURDATE(), 'ENROLLED')");
+				cmd->Parameters->AddWithValue("@s", studentId);
+				cmd->Parameters->AddWithValue("@o", offeringId);
+			}
+			Db::Execute(cmd);
+			MessageBox::Show("Registered for " + courseCode + ".");
+			LoadForStudent();
 		}
-		else {
-			cmd = gcnew MySqlCommand(
-				"INSERT INTO registration (studentId, offeringId, registrationDate, status) "
-				"VALUES (@s, @o, CURDATE(), 'ENROLLED')");
-			cmd->Parameters->AddWithValue("@s", studentId);
-			cmd->Parameters->AddWithValue("@o", offeringId);
+		catch (Exception^ ex) { ShowError(ex); }
+	}
+	private: System::Void btnDrop_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (dgvMyCourses->CurrentRow == nullptr) { Warn("Click a course in the registered courses table first."); return; }
+		int registrationId = Convert::ToInt32(dgvMyCourses->CurrentRow->Cells["RegistrationID"]->Value);
+		String^ courseCode = dgvMyCourses->CurrentRow->Cells["Course"]->Value->ToString();
+		String^ status = dgvMyCourses->CurrentRow->Cells["Status"]->Value->ToString();
+
+		if (!status->Equals("ENROLLED")) { Warn(courseCode + " is not currently enrolled."); return; }
+		if (!IsRegistrationWindowOpen()) { Warn("The drop/add period is closed."); return; }
+		try {
+			MySqlCommand^ gradeCmd = gcnew MySqlCommand("SELECT COUNT(*) FROM grade WHERE registrationId = @r");
+			gradeCmd->Parameters->AddWithValue("@r", registrationId);
+			if (Convert::ToInt32(Db::Scalar(gradeCmd)) > 0) { Warn("A graded course cannot be dropped."); return; }
+
+			if (MessageBox::Show("Drop " + courseCode + "?", "Confirm", MessageBoxButtons::YesNo, MessageBoxIcon::Question)
+				!= System::Windows::Forms::DialogResult::Yes) return;
+
+			// Status change instead of DELETE keeps the history (data integrity).
+			MySqlCommand^ cmd = gcnew MySqlCommand("UPDATE registration SET status = 'DROPPED' WHERE registrationId = @r");
+			cmd->Parameters->AddWithValue("@r", registrationId);
+			Db::Execute(cmd);
+			MessageBox::Show(courseCode + " dropped.");
+			LoadForStudent();
 		}
-		Db::Execute(cmd);
-		MessageBox::Show("Registered for " + courseCode + ".");
-		LoadForStudent();
+		catch (Exception^ ex) { ShowError(ex); }
 	}
-	catch (Exception^ ex) { ShowError(ex); }
-}
-private: System::Void btnDrop_Click(System::Object^ sender, System::EventArgs^ e) {
-	if (dgvMyCourses->CurrentRow == nullptr) { Warn("Click a course in the registered courses table first."); return; }
-	int registrationId = Convert::ToInt32(dgvMyCourses->CurrentRow->Cells["RegistrationID"]->Value);
-	String^ courseCode = dgvMyCourses->CurrentRow->Cells["Course"]->Value->ToString();
-	String^ status = dgvMyCourses->CurrentRow->Cells["Status"]->Value->ToString();
-
-	if (!status->Equals("ENROLLED")) { Warn(courseCode + " is not currently enrolled."); return; }
-	if (!IsRegistrationWindowOpen()) { Warn("The drop/add period is closed."); return; }
-	try {
-		MySqlCommand^ gradeCmd = gcnew MySqlCommand("SELECT COUNT(*) FROM grade WHERE registrationId = @r");
-		gradeCmd->Parameters->AddWithValue("@r", registrationId);
-		if (Convert::ToInt32(Db::Scalar(gradeCmd)) > 0) { Warn("A graded course cannot be dropped."); return; }
-
-		if (MessageBox::Show("Drop " + courseCode + "?", "Confirm", MessageBoxButtons::YesNo, MessageBoxIcon::Question)
-			!= System::Windows::Forms::DialogResult::Yes) return;
-
-		// Status change instead of DELETE keeps the history (data integrity).
-		MySqlCommand^ cmd = gcnew MySqlCommand("UPDATE registration SET status = 'DROPPED' WHERE registrationId = @r");
-		cmd->Parameters->AddWithValue("@r", registrationId);
-		Db::Execute(cmd);
-		MessageBox::Show(courseCode + " dropped.");
-		LoadForStudent();
+	private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->Close();
 	}
-	catch (Exception^ ex) { ShowError(ex); }
-}
-private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
-	this->Close();
-}
-};
+	};
 }

@@ -1,5 +1,6 @@
 #pragma once
 #include "User.h"
+#include "Theme.h"
 #include "frmFees.h"
 #include "frmRegistration.h"
 #include "frmStanding.h"
@@ -30,6 +31,7 @@ namespace UARMS {
 
 			currentUser = user;
 			ApplyRolePermissions();
+			Theme::ApplyMain(this, menuStrip1, currentUser->FullName(), currentUser->RoleName());
 		}
 
 	protected:
@@ -90,6 +92,7 @@ namespace UARMS {
 		void InitializeComponent(void)
 		{
 			this->components = (gcnew System::ComponentModel::Container());
+			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmMain::typeid));
 			this->menuStrip1 = (gcnew System::Windows::Forms::MenuStrip());
 			this->mnuStudent = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->mnuMyCourses = (gcnew System::Windows::Forms::ToolStripMenuItem());
@@ -219,14 +222,14 @@ namespace UARMS {
 			// mnuTranscripts
 			// 
 			this->mnuTranscripts->Name = L"mnuTranscripts";
-			this->mnuTranscripts->Size = System::Drawing::Size(224, 26);
-			this->mnuTranscripts->Text = L"Transcripts ";
+			this->mnuTranscripts->Size = System::Drawing::Size(192, 26);
+			this->mnuTranscripts->Text = L"Transcripts";
 			this->mnuTranscripts->Click += gcnew System::EventHandler(this, &frmMain::mnuTranscripts_Click);
 			// 
 			// mnuGraduatingList
 			// 
 			this->mnuGraduatingList->Name = L"mnuGraduatingList";
-			this->mnuGraduatingList->Size = System::Drawing::Size(224, 26);
+			this->mnuGraduatingList->Size = System::Drawing::Size(192, 26);
 			this->mnuGraduatingList->Text = L"Graduating List";
 			this->mnuGraduatingList->Click += gcnew System::EventHandler(this, &frmMain::mnuGraduatingList_Click);
 			// 
@@ -246,8 +249,10 @@ namespace UARMS {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(797, 601);
+			this->BackColor = System::Drawing::SystemColors::Control;
+			this->ClientSize = System::Drawing::Size(1100, 700);
 			this->Controls->Add(this->menuStrip1);
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->IsMdiContainer = true;
 			this->MainMenuStrip = this->menuStrip1;
 			this->Name = L"frmMain";
@@ -267,44 +272,44 @@ namespace UARMS {
 			e->Cancel = true;
 		}
 	}
-private: System::Void mnuFees_Click(System::Object^ sender, System::EventArgs^ e) {
-	frmFees^ frm = gcnew frmFees(currentUser);
-	frm->ShowDialog();
-}
-private: System::Void mnuMyFees_Click(System::Object^ sender, System::EventArgs^ e) {
-	frmFees^ frm = gcnew frmFees(currentUser);
-	frm->ShowDialog();
-}
-private: System::Void mnuMyCourses_Click(System::Object^ sender, System::EventArgs^ e) {
-	frmRegistration^ frm = gcnew frmRegistration(currentUser);
-	frm->ShowDialog();
-}
-private: System::Void mnuRegistration_Click(System::Object^ sender, System::EventArgs^ e) {
-	frmRegistration^ frm = gcnew frmRegistration(currentUser);
-	frm->ShowDialog();
-}
-private: System::Void mnuMyStanding_Click(System::Object^ sender, System::EventArgs^ e) {
-	
-}
-private: System::Void mnuFacultyStanding_Click(System::Object^ sender, System::EventArgs^ e) {
-	frmStanding^ frm = gcnew frmStanding(currentUser);
-	frm->ShowDialog();
-}
-private: System::Void mnuStanding_Click(System::Object^ sender, System::EventArgs^ e) {
-	frmStanding^ frm = gcnew frmStanding(currentUser);
-	frm->ShowDialog();
-}
-private: System::Void mnuMyTranscript_Click(System::Object^ sender, System::EventArgs^ e) {
-	frmTranscript^ frm = gcnew frmTranscript(currentUser);
-	frm->ShowDialog();
-}
-private: System::Void mnuTranscripts_Click(System::Object^ sender, System::EventArgs^ e) {
-	frmTranscript^ frm = gcnew frmTranscript(currentUser);
-	frm->ShowDialog();
-}
-private: System::Void mnuGraduatingList_Click(System::Object^ sender, System::EventArgs^ e) {
-	frmGraduatingList^ frm = gcnew frmGraduatingList(currentUser);
-	frm->ShowDialog();
-}
-};
+	private: System::Void mnuFees_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmFees^ frm = gcnew frmFees(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuMyFees_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmFees^ frm = gcnew frmFees(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuMyCourses_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmRegistration^ frm = gcnew frmRegistration(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuRegistration_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmRegistration^ frm = gcnew frmRegistration(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuMyStanding_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	}
+	private: System::Void mnuFacultyStanding_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmStanding^ frm = gcnew frmStanding(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuStanding_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmStanding^ frm = gcnew frmStanding(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuMyTranscript_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmTranscript^ frm = gcnew frmTranscript(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuTranscripts_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmTranscript^ frm = gcnew frmTranscript(currentUser);
+		frm->ShowDialog();
+	}
+	private: System::Void mnuGraduatingList_Click(System::Object^ sender, System::EventArgs^ e) {
+		frmGraduatingList^ frm = gcnew frmGraduatingList(currentUser);
+		frm->ShowDialog();
+	}
+	};
 }

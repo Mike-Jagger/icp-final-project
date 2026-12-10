@@ -50,6 +50,7 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="Grade.h" />
+    <ClInclude Include="Theme.h" />
     <ClInclude Include="Interop.h" />
     <ClInclude Include="Person.h" />
     <ClInclude Include="Programme.h" />

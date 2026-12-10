@@ -1,5 +1,6 @@
 #pragma once
 #include "AcademicService.h"
+#include "Theme.h"
 
 namespace UARMS {
 
@@ -22,6 +23,7 @@ namespace UARMS {
 		frmGraduatingList(User^ user)
 		{
 			InitializeComponent();
+			Theme::ApplyDialog(this, "Students who qualify to graduate, with CGPA and class");
 			//
 			//TODO: Add the constructor code here
 			//
@@ -60,7 +62,7 @@ namespace UARMS {
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 
@@ -223,9 +225,9 @@ namespace UARMS {
 			// lblProgramme
 			// 
 			this->lblProgramme->AutoSize = true;
-			this->lblProgramme->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblProgramme->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblProgramme->Location = System::Drawing::Point(53, 44);
+			this->lblProgramme->Location = System::Drawing::Point(32, 26);
 			this->lblProgramme->Name = L"lblProgramme";
 			this->lblProgramme->Size = System::Drawing::Size(119, 25);
 			this->lblProgramme->TabIndex = 0;
@@ -234,20 +236,20 @@ namespace UARMS {
 			// cboProgramme
 			// 
 			this->cboProgramme->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
-			this->cboProgramme->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->cboProgramme->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->cboProgramme->FormattingEnabled = true;
-			this->cboProgramme->Location = System::Drawing::Point(178, 44);
+			this->cboProgramme->Location = System::Drawing::Point(150, 22);
 			this->cboProgramme->Name = L"cboProgramme";
-			this->cboProgramme->Size = System::Drawing::Size(335, 33);
+			this->cboProgramme->Size = System::Drawing::Size(420, 33);
 			this->cboProgramme->TabIndex = 1;
 			// 
 			// chkShowAll
 			// 
 			this->chkShowAll->AutoSize = true;
-			this->chkShowAll->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->chkShowAll->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->chkShowAll->Location = System::Drawing::Point(58, 104);
+			this->chkShowAll->Location = System::Drawing::Point(32, 72);
 			this->chkShowAll->Name = L"chkShowAll";
 			this->chkShowAll->Size = System::Drawing::Size(455, 26);
 			this->chkShowAll->TabIndex = 2;
@@ -256,11 +258,11 @@ namespace UARMS {
 			// 
 			// btnGenerate
 			// 
-			this->btnGenerate->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnGenerate->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnGenerate->Location = System::Drawing::Point(554, 44);
+			this->btnGenerate->Location = System::Drawing::Point(770, 18);
 			this->btnGenerate->Name = L"btnGenerate";
-			this->btnGenerate->Size = System::Drawing::Size(143, 34);
+			this->btnGenerate->Size = System::Drawing::Size(180, 40);
 			this->btnGenerate->TabIndex = 3;
 			this->btnGenerate->Text = L"Generate List";
 			this->btnGenerate->UseVisualStyleBackColor = true;
@@ -269,9 +271,9 @@ namespace UARMS {
 			// lblSummary
 			// 
 			this->lblSummary->AutoSize = true;
-			this->lblSummary->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblSummary->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblSummary->Location = System::Drawing::Point(54, 152);
+			this->lblSummary->Location = System::Drawing::Point(32, 112);
 			this->lblSummary->Name = L"lblSummary";
 			this->lblSummary->Size = System::Drawing::Size(15, 20);
 			this->lblSummary->TabIndex = 4;
@@ -282,22 +284,22 @@ namespace UARMS {
 			this->dgvList->AllowUserToAddRows = false;
 			this->dgvList->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvList->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->dgvList->Location = System::Drawing::Point(58, 184);
+			this->dgvList->Location = System::Drawing::Point(32, 146);
 			this->dgvList->Name = L"dgvList";
 			this->dgvList->ReadOnly = true;
 			this->dgvList->RowHeadersWidth = 51;
 			this->dgvList->RowTemplate->Height = 24;
 			this->dgvList->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dgvList->Size = System::Drawing::Size(639, 294);
+			this->dgvList->Size = System::Drawing::Size(918, 380);
 			this->dgvList->TabIndex = 5;
 			// 
 			// btnExport
 			// 
-			this->btnExport->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnExport->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnExport->Location = System::Drawing::Point(58, 519);
+			this->btnExport->Location = System::Drawing::Point(32, 542);
 			this->btnExport->Name = L"btnExport";
-			this->btnExport->Size = System::Drawing::Size(196, 34);
+			this->btnExport->Size = System::Drawing::Size(240, 40);
 			this->btnExport->TabIndex = 6;
 			this->btnExport->Text = L"Export to CSV (Excel)";
 			this->btnExport->UseVisualStyleBackColor = true;
@@ -305,21 +307,20 @@ namespace UARMS {
 			// 
 			// btnClose
 			// 
-			this->btnClose->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnClose->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnClose->Location = System::Drawing::Point(554, 519);
+			this->btnClose->Location = System::Drawing::Point(830, 542);
 			this->btnClose->Name = L"btnClose";
-			this->btnClose->Size = System::Drawing::Size(143, 34);
+			this->btnClose->Size = System::Drawing::Size(120, 40);
 			this->btnClose->TabIndex = 7;
 			this->btnClose->Text = L"Close";
-			this->btnClose->UseVisualStyleBackColor = true;
 			this->btnClose->Click += gcnew System::EventHandler(this, &frmGraduatingList::btnClose_Click);
 			// 
 			// frmGraduatingList
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(982, 603);
+			this->ClientSize = System::Drawing::Size(982, 606);
 			this->Controls->Add(this->btnClose);
 			this->Controls->Add(this->btnExport);
 			this->Controls->Add(this->dgvList);
@@ -340,33 +341,33 @@ namespace UARMS {
 		}
 #pragma endregion
 	private: System::Void frmGraduatingList_Load(System::Object^ sender, System::EventArgs^ e) {}
-private: System::Void btnGenerate_Click(System::Object^ sender, System::EventArgs^ e) {
-	if (cboProgramme->SelectedValue == nullptr) return;
-	try { Generate(); }
-	catch (Exception^ ex) { ShowError(ex); }
-}
-private: System::Void btnExport_Click(System::Object^ sender, System::EventArgs^ e) {
-	if (lastResult == nullptr || lastResult->Rows->Count == 0) { MessageBox::Show("Generate the list first."); return; }
-	SaveFileDialog^ dlg = gcnew SaveFileDialog();
-	dlg->Filter = "CSV file (*.csv)|*.csv";
-	dlg->FileName = "Graduating_List.csv";
-	if (dlg->ShowDialog() != System::Windows::Forms::DialogResult::OK) return;
+	private: System::Void btnGenerate_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (cboProgramme->SelectedValue == nullptr) return;
+		try { Generate(); }
+		catch (Exception^ ex) { ShowError(ex); }
+	}
+	private: System::Void btnExport_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (lastResult == nullptr || lastResult->Rows->Count == 0) { MessageBox::Show("Generate the list first."); return; }
+		SaveFileDialog^ dlg = gcnew SaveFileDialog();
+		dlg->Filter = "CSV file (*.csv)|*.csv";
+		dlg->FileName = "Graduating_List.csv";
+		if (dlg->ShowDialog() != System::Windows::Forms::DialogResult::OK) return;
 
-	System::Text::StringBuilder^ sb = gcnew System::Text::StringBuilder();
-	sb->AppendLine("StudentID,Name,Programme,CreditsEarned,CGPA,Class,Status");
-	for each (DataRowView ^ v in lastResult->DefaultView) {
-		sb->AppendLine(String::Format("{0},{1},{2},{3},{4:0.00},{5},{6}",
-			Csv(v["StudentID"]), Csv(v["Name"]), Csv(v["Programme"]), v["Credits"], v["CGPA"],
-			Csv(v["Class"]), Csv(v["Status"])));
+		System::Text::StringBuilder^ sb = gcnew System::Text::StringBuilder();
+		sb->AppendLine("StudentID,Name,Programme,CreditsEarned,CGPA,Class,Status");
+		for each (DataRowView ^ v in lastResult->DefaultView) {
+			sb->AppendLine(String::Format("{0},{1},{2},{3},{4:0.00},{5},{6}",
+				Csv(v["StudentID"]), Csv(v["Name"]), Csv(v["Programme"]), v["Credits"], v["CGPA"],
+				Csv(v["Class"]), Csv(v["Status"])));
+		}
+		try {
+			System::IO::File::WriteAllText(dlg->FileName, sb->ToString());
+			MessageBox::Show("Saved to " + dlg->FileName);
+		}
+		catch (Exception^ ex) { ShowError(ex); }
 	}
-	try {
-		System::IO::File::WriteAllText(dlg->FileName, sb->ToString());
-		MessageBox::Show("Saved to " + dlg->FileName);
+	private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->Close();
 	}
-	catch (Exception^ ex) { ShowError(ex); }
-}
-private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
-	this->Close();
-}
-};
+	};
 }

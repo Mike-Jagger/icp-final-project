@@ -1,5 +1,6 @@
 #pragma once
 #include "AcademicService.h"
+#include "Theme.h"
 
 namespace UARMS {
 
@@ -21,6 +22,7 @@ namespace UARMS {
 		frmTranscript(User^ user)
 		{
 			InitializeComponent();
+			Theme::ApplyDialog(this, "Full academic record by semester");
 			//
 			//TODO: Add the constructor code here
 			//
@@ -55,7 +57,7 @@ namespace UARMS {
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		User^ currentUser;
@@ -207,9 +209,9 @@ namespace UARMS {
 			// lblStudent
 			// 
 			this->lblStudent->AutoSize = true;
-			this->lblStudent->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblStudent->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblStudent->Location = System::Drawing::Point(49, 32);
+			this->lblStudent->Location = System::Drawing::Point(32, 26);
 			this->lblStudent->Name = L"lblStudent";
 			this->lblStudent->Size = System::Drawing::Size(86, 25);
 			this->lblStudent->TabIndex = 0;
@@ -219,18 +221,20 @@ namespace UARMS {
 			// 
 			this->cboStudent->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
 			this->cboStudent->FormattingEnabled = true;
-			this->cboStudent->Location = System::Drawing::Point(141, 32);
+			this->cboStudent->Location = System::Drawing::Point(128, 22);
 			this->cboStudent->Name = L"cboStudent";
-			this->cboStudent->Size = System::Drawing::Size(350, 24);
+			this->cboStudent->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->cboStudent->Size = System::Drawing::Size(420, 33);
 			this->cboStudent->TabIndex = 1;
 			// 
 			// btnGenerate
 			// 
-			this->btnGenerate->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnGenerate->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnGenerate->Location = System::Drawing::Point(545, 26);
+			this->btnGenerate->Location = System::Drawing::Point(640, 18);
 			this->btnGenerate->Name = L"btnGenerate";
-			this->btnGenerate->Size = System::Drawing::Size(209, 37);
+			this->btnGenerate->Size = System::Drawing::Size(210, 40);
 			this->btnGenerate->TabIndex = 2;
 			this->btnGenerate->Text = L"Generate Transcript";
 			this->btnGenerate->UseVisualStyleBackColor = true;
@@ -238,25 +242,25 @@ namespace UARMS {
 			// 
 			// txtTranscript
 			// 
-			this->txtTranscript->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->txtTranscript->Font = (gcnew System::Drawing::Font(L"Consolas", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtTranscript->Location = System::Drawing::Point(30, 69);
+			this->txtTranscript->Location = System::Drawing::Point(32, 78);
 			this->txtTranscript->Multiline = true;
 			this->txtTranscript->Name = L"txtTranscript";
 			this->txtTranscript->ReadOnly = true;
 			this->txtTranscript->ScrollBars = System::Windows::Forms::ScrollBars::Both;
-			this->txtTranscript->Size = System::Drawing::Size(840, 540);
+			this->txtTranscript->Size = System::Drawing::Size(818, 520);
 			this->txtTranscript->TabIndex = 3;
 			this->txtTranscript->WordWrap = false;
 			this->txtTranscript->TextChanged += gcnew System::EventHandler(this, &frmTranscript::txtTranscript_TextChanged);
 			// 
 			// btnSave
 			// 
-			this->btnSave->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnSave->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnSave->Location = System::Drawing::Point(54, 624);
+			this->btnSave->Location = System::Drawing::Point(32, 614);
 			this->btnSave->Name = L"btnSave";
-			this->btnSave->Size = System::Drawing::Size(170, 37);
+			this->btnSave->Size = System::Drawing::Size(160, 40);
 			this->btnSave->TabIndex = 4;
 			this->btnSave->Text = L"Save as .txt";
 			this->btnSave->UseVisualStyleBackColor = true;
@@ -264,11 +268,11 @@ namespace UARMS {
 			// 
 			// btnPrint
 			// 
-			this->btnPrint->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnPrint->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnPrint->Location = System::Drawing::Point(253, 624);
+			this->btnPrint->Location = System::Drawing::Point(204, 614);
 			this->btnPrint->Name = L"btnPrint";
-			this->btnPrint->Size = System::Drawing::Size(202, 37);
+			this->btnPrint->Size = System::Drawing::Size(210, 40);
 			this->btnPrint->TabIndex = 5;
 			this->btnPrint->Text = L"Print / Save as PDF";
 			this->btnPrint->UseVisualStyleBackColor = true;
@@ -276,11 +280,11 @@ namespace UARMS {
 			// 
 			// btnClose
 			// 
-			this->btnClose->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnClose->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnClose->Location = System::Drawing::Point(714, 624);
+			this->btnClose->Location = System::Drawing::Point(730, 614);
 			this->btnClose->Name = L"btnClose";
-			this->btnClose->Size = System::Drawing::Size(156, 37);
+			this->btnClose->Size = System::Drawing::Size(120, 40);
 			this->btnClose->TabIndex = 6;
 			this->btnClose->Text = L"Close";
 			this->btnClose->UseVisualStyleBackColor = true;
@@ -290,7 +294,7 @@ namespace UARMS {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(882, 673);
+			this->ClientSize = System::Drawing::Size(882, 678);
 			this->Controls->Add(this->btnClose);
 			this->Controls->Add(this->btnPrint);
 			this->Controls->Add(this->btnSave);
@@ -308,39 +312,39 @@ namespace UARMS {
 		}
 #pragma endregion
 	private: System::Void txtTranscript_TextChanged(System::Object^ sender, System::EventArgs^ e) {}
-private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {}
-private: System::Void btnGenerate_Click(System::Object^ sender, System::EventArgs^ e) {
-	String^ studentId = SelectedStudentId();
-	if (studentId->Length == 0) { MessageBox::Show("Choose a student."); return; }
-	try { txtTranscript->Text = BuildTranscript(studentId); }
-	catch (Exception^ ex) { ShowError(ex); }
-}
-private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
-	if (txtTranscript->TextLength == 0) { MessageBox::Show("Generate a transcript first."); return; }
-	SaveFileDialog^ dlg = gcnew SaveFileDialog();
-	dlg->Filter = "Text file (*.txt)|*.txt";
-	dlg->FileName = "Transcript_" + SelectedStudentId() + ".txt";
-	if (dlg->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
-		System::IO::File::WriteAllText(dlg->FileName, txtTranscript->Text);
-		MessageBox::Show("Saved to " + dlg->FileName);
+	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {}
+	private: System::Void btnGenerate_Click(System::Object^ sender, System::EventArgs^ e) {
+		String^ studentId = SelectedStudentId();
+		if (studentId->Length == 0) { MessageBox::Show("Choose a student."); return; }
+		try { txtTranscript->Text = BuildTranscript(studentId); }
+		catch (Exception^ ex) { ShowError(ex); }
 	}
-}
-private: System::Void btnPrint_Click(System::Object^ sender, System::EventArgs^ e) {
-	if (txtTranscript->TextLength == 0) { MessageBox::Show("Generate a transcript first."); return; }
-	printLines = txtTranscript->Lines;
-	printIndex = 0;
-	System::Drawing::Printing::PrintDocument^ doc = gcnew System::Drawing::Printing::PrintDocument();
-	doc->DocumentName = "Transcript " + SelectedStudentId();
-	doc->PrintPage += gcnew System::Drawing::Printing::PrintPageEventHandler(this, &frmTranscript::PrintTranscriptPage);
-	PrintDialog^ dlg = gcnew PrintDialog();
-	dlg->Document = doc;
-	dlg->UseEXDialog = true;
-	if (dlg->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
-		doc->Print();
+	private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (txtTranscript->TextLength == 0) { MessageBox::Show("Generate a transcript first."); return; }
+		SaveFileDialog^ dlg = gcnew SaveFileDialog();
+		dlg->Filter = "Text file (*.txt)|*.txt";
+		dlg->FileName = "Transcript_" + SelectedStudentId() + ".txt";
+		if (dlg->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+			System::IO::File::WriteAllText(dlg->FileName, txtTranscript->Text);
+			MessageBox::Show("Saved to " + dlg->FileName);
+		}
 	}
-}
-private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
-	this->Close();
-}
-};
+	private: System::Void btnPrint_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (txtTranscript->TextLength == 0) { MessageBox::Show("Generate a transcript first."); return; }
+		printLines = txtTranscript->Lines;
+		printIndex = 0;
+		System::Drawing::Printing::PrintDocument^ doc = gcnew System::Drawing::Printing::PrintDocument();
+		doc->DocumentName = "Transcript " + SelectedStudentId();
+		doc->PrintPage += gcnew System::Drawing::Printing::PrintPageEventHandler(this, &frmTranscript::PrintTranscriptPage);
+		PrintDialog^ dlg = gcnew PrintDialog();
+		dlg->Document = doc;
+		dlg->UseEXDialog = true;
+		if (dlg->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+			doc->Print();
+		}
+	}
+	private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->Close();
+	}
+	};
 }

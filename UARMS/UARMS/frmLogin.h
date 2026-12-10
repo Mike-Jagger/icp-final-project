@@ -1,5 +1,6 @@
 #pragma once
 #include "AcademicService.h"
+#include "Theme.h"
 
 namespace UARMS {
 
@@ -23,6 +24,7 @@ namespace UARMS {
 		frmLogin(void)
 		{
 			InitializeComponent();
+			Theme::ApplyDialog(this, "UARMS", "University Academic Record Management System", false);
 			//
 			//TODO: Add the constructor code here
 			//
@@ -54,7 +56,7 @@ namespace UARMS {
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -75,20 +77,20 @@ namespace UARMS {
 			// lblTitle
 			// 
 			this->lblTitle->AutoSize = true;
-			this->lblTitle->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->lblTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 14, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblTitle->Location = System::Drawing::Point(63, 26);
+			this->lblTitle->Location = System::Drawing::Point(40, 28);
 			this->lblTitle->Name = L"lblTitle";
 			this->lblTitle->Size = System::Drawing::Size(596, 29);
 			this->lblTitle->TabIndex = 0;
-			this->lblTitle->Text = L"University Academic Record Management System,";
+			this->lblTitle->Text = L"Sign in to your account";
 			// 
 			// lblEmail
 			// 
 			this->lblEmail->AutoSize = true;
-			this->lblEmail->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblEmail->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblEmail->Location = System::Drawing::Point(63, 131);
+			this->lblEmail->Location = System::Drawing::Point(40, 84);
 			this->lblEmail->Name = L"lblEmail";
 			this->lblEmail->Size = System::Drawing::Size(66, 25);
 			this->lblEmail->TabIndex = 1;
@@ -97,41 +99,40 @@ namespace UARMS {
 			// lblPassword
 			// 
 			this->lblPassword->AutoSize = true;
-			this->lblPassword->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblPassword->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblPassword->Location = System::Drawing::Point(63, 183);
+			this->lblPassword->Location = System::Drawing::Point(40, 160);
 			this->lblPassword->Name = L"lblPassword";
 			this->lblPassword->Size = System::Drawing::Size(104, 25);
 			this->lblPassword->TabIndex = 2;
 			this->lblPassword->Text = L"Password:";
-			this->lblPassword->TextAlign = System::Drawing::ContentAlignment::TopCenter;
 			// 
 			// txtEmail
 			// 
-			this->txtEmail->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->txtEmail->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtEmail->Location = System::Drawing::Point(198, 131);
+			this->txtEmail->Location = System::Drawing::Point(44, 112);
 			this->txtEmail->Name = L"txtEmail";
-			this->txtEmail->Size = System::Drawing::Size(331, 30);
+			this->txtEmail->Size = System::Drawing::Size(440, 32);
 			this->txtEmail->TabIndex = 3;
 			// 
 			// txtPassword
 			// 
-			this->txtPassword->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->txtPassword->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtPassword->Location = System::Drawing::Point(198, 183);
+			this->txtPassword->Location = System::Drawing::Point(44, 188);
 			this->txtPassword->Name = L"txtPassword";
 			this->txtPassword->PasswordChar = '*';
-			this->txtPassword->Size = System::Drawing::Size(331, 30);
+			this->txtPassword->Size = System::Drawing::Size(440, 32);
 			this->txtPassword->TabIndex = 4;
 			// 
 			// btnLogin
 			// 
-			this->btnLogin->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnLogin->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnLogin->Location = System::Drawing::Point(198, 258);
+			this->btnLogin->Location = System::Drawing::Point(44, 250);
 			this->btnLogin->Name = L"btnLogin";
-			this->btnLogin->Size = System::Drawing::Size(97, 43);
+			this->btnLogin->Size = System::Drawing::Size(318, 44);
 			this->btnLogin->TabIndex = 5;
 			this->btnLogin->Text = L"Login";
 			this->btnLogin->UseVisualStyleBackColor = true;
@@ -139,11 +140,11 @@ namespace UARMS {
 			// 
 			// btnCancel
 			// 
-			this->btnCancel->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnCancel->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnCancel->Location = System::Drawing::Point(338, 258);
+			this->btnCancel->Location = System::Drawing::Point(374, 250);
 			this->btnCancel->Name = L"btnCancel";
-			this->btnCancel->Size = System::Drawing::Size(97, 43);
+			this->btnCancel->Size = System::Drawing::Size(110, 44);
 			this->btnCancel->TabIndex = 6;
 			this->btnCancel->Text = L"Cancel";
 			this->btnCancel->UseVisualStyleBackColor = true;
@@ -153,8 +154,7 @@ namespace UARMS {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->BackColor = System::Drawing::Color::Orange;
-			this->ClientSize = System::Drawing::Size(707, 547);
+			this->ClientSize = System::Drawing::Size(528, 330);
 			this->Controls->Add(this->btnCancel);
 			this->Controls->Add(this->btnLogin);
 			this->Controls->Add(this->txtPassword);
@@ -165,6 +165,7 @@ namespace UARMS {
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
 			this->MaximizeBox = false;
 			this->Name = L"frmLogin";
+			this->MinimizeBox = false;
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"UARMS - Login";
 			this->ResumeLayout(false);
@@ -212,10 +213,10 @@ namespace UARMS {
 			MessageBox::Show("Failed to connect to the database: " + ex->Message,
 				"Database Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		}
-	
+
 	}
-private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
-	this->Close();
-}
-};
+	private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->Close();
+	}
+	};
 }

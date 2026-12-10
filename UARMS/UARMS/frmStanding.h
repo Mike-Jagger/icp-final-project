@@ -1,5 +1,6 @@
 #pragma once
 #include "AcademicService.h"
+#include "Theme.h"
 
 namespace UARMS {
 
@@ -21,6 +22,7 @@ namespace UARMS {
 		frmStanding(User^ user)
 		{
 			InitializeComponent();
+			Theme::ApplyDialog(this, "GPA, Dean's List and probation");
 			//
 			//TODO: Add the constructor code here
 			//
@@ -64,7 +66,7 @@ namespace UARMS {
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		User^ currentUser;
@@ -212,9 +214,9 @@ namespace UARMS {
 			// lblStudent
 			// 
 			this->lblStudent->AutoSize = true;
-			this->lblStudent->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblStudent->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblStudent->Location = System::Drawing::Point(45, 40);
+			this->lblStudent->Location = System::Drawing::Point(32, 26);
 			this->lblStudent->Name = L"lblStudent";
 			this->lblStudent->Size = System::Drawing::Size(86, 25);
 			this->lblStudent->TabIndex = 0;
@@ -223,9 +225,9 @@ namespace UARMS {
 			// lblSemester
 			// 
 			this->lblSemester->AutoSize = true;
-			this->lblSemester->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblSemester->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblSemester->Location = System::Drawing::Point(45, 89);
+			this->lblSemester->Location = System::Drawing::Point(32, 70);
 			this->lblSemester->Name = L"lblSemester";
 			this->lblSemester->Size = System::Drawing::Size(102, 25);
 			this->lblSemester->TabIndex = 1;
@@ -234,32 +236,32 @@ namespace UARMS {
 			// cboStudent
 			// 
 			this->cboStudent->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
-			this->cboStudent->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->cboStudent->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->cboStudent->FormattingEnabled = true;
-			this->cboStudent->Location = System::Drawing::Point(153, 40);
+			this->cboStudent->Location = System::Drawing::Point(140, 22);
 			this->cboStudent->Name = L"cboStudent";
-			this->cboStudent->Size = System::Drawing::Size(350, 33);
+			this->cboStudent->Size = System::Drawing::Size(420, 33);
 			this->cboStudent->TabIndex = 2;
 			// 
 			// cboSemester
 			// 
 			this->cboSemester->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
-			this->cboSemester->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->cboSemester->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->cboSemester->FormattingEnabled = true;
-			this->cboSemester->Location = System::Drawing::Point(153, 89);
+			this->cboSemester->Location = System::Drawing::Point(140, 66);
 			this->cboSemester->Name = L"cboSemester";
-			this->cboSemester->Size = System::Drawing::Size(350, 33);
+			this->cboSemester->Size = System::Drawing::Size(420, 33);
 			this->cboSemester->TabIndex = 3;
 			// 
 			// btnCalculate
 			// 
-			this->btnCalculate->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnCalculate->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnCalculate->Location = System::Drawing::Point(50, 159);
+			this->btnCalculate->Location = System::Drawing::Point(32, 120);
 			this->btnCalculate->Name = L"btnCalculate";
-			this->btnCalculate->Size = System::Drawing::Size(221, 43);
+			this->btnCalculate->Size = System::Drawing::Size(240, 40);
 			this->btnCalculate->TabIndex = 4;
 			this->btnCalculate->Text = L"Calculate for Student";
 			this->btnCalculate->UseVisualStyleBackColor = true;
@@ -267,11 +269,11 @@ namespace UARMS {
 			// 
 			// btnCalculateAll
 			// 
-			this->btnCalculateAll->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnCalculateAll->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnCalculateAll->Location = System::Drawing::Point(296, 159);
+			this->btnCalculateAll->Location = System::Drawing::Point(284, 120);
 			this->btnCalculateAll->Name = L"btnCalculateAll";
-			this->btnCalculateAll->Size = System::Drawing::Size(239, 43);
+			this->btnCalculateAll->Size = System::Drawing::Size(276, 40);
 			this->btnCalculateAll->TabIndex = 5;
 			this->btnCalculateAll->Text = L"Calculate for All Students";
 			this->btnCalculateAll->UseVisualStyleBackColor = true;
@@ -279,21 +281,21 @@ namespace UARMS {
 			// 
 			// txtResult
 			// 
-			this->txtResult->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->txtResult->Font = (gcnew System::Drawing::Font(L"Consolas", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtResult->Location = System::Drawing::Point(55, 242);
+			this->txtResult->Location = System::Drawing::Point(32, 176);
 			this->txtResult->Multiline = true;
 			this->txtResult->Name = L"txtResult";
 			this->txtResult->ReadOnly = true;
-			this->txtResult->Size = System::Drawing::Size(600, 130);
+			this->txtResult->Size = System::Drawing::Size(866, 132);
 			this->txtResult->TabIndex = 6;
 			// 
 			// lblFilter
 			// 
 			this->lblFilter->AutoSize = true;
-			this->lblFilter->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblFilter->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->lblFilter->Location = System::Drawing::Point(50, 402);
+			this->lblFilter->Location = System::Drawing::Point(32, 334);
 			this->lblFilter->Name = L"lblFilter";
 			this->lblFilter->Size = System::Drawing::Size(68, 25);
 			this->lblFilter->TabIndex = 7;
@@ -302,21 +304,21 @@ namespace UARMS {
 			// cboFilter
 			// 
 			this->cboFilter->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
-			this->cboFilter->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->cboFilter->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->cboFilter->FormattingEnabled = true;
-			this->cboFilter->Location = System::Drawing::Point(124, 402);
+			this->cboFilter->Location = System::Drawing::Point(100, 330);
 			this->cboFilter->Name = L"cboFilter";
-			this->cboFilter->Size = System::Drawing::Size(350, 33);
+			this->cboFilter->Size = System::Drawing::Size(340, 33);
 			this->cboFilter->TabIndex = 8;
 			// 
 			// btnShowReport
 			// 
-			this->btnShowReport->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnShowReport->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnShowReport->Location = System::Drawing::Point(510, 396);
+			this->btnShowReport->Location = System::Drawing::Point(456, 326);
 			this->btnShowReport->Name = L"btnShowReport";
-			this->btnShowReport->Size = System::Drawing::Size(170, 43);
+			this->btnShowReport->Size = System::Drawing::Size(180, 40);
 			this->btnShowReport->TabIndex = 9;
 			this->btnShowReport->Text = L"Show Report";
 			this->btnShowReport->UseVisualStyleBackColor = true;
@@ -327,21 +329,21 @@ namespace UARMS {
 			this->dgvStanding->AllowUserToAddRows = false;
 			this->dgvStanding->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvStanding->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->dgvStanding->Location = System::Drawing::Point(50, 475);
+			this->dgvStanding->Location = System::Drawing::Point(32, 382);
 			this->dgvStanding->Name = L"dgvStanding";
 			this->dgvStanding->RowHeadersWidth = 51;
 			this->dgvStanding->RowTemplate->Height = 24;
 			this->dgvStanding->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dgvStanding->Size = System::Drawing::Size(723, 146);
+			this->dgvStanding->Size = System::Drawing::Size(866, 210);
 			this->dgvStanding->TabIndex = 10;
 			// 
 			// btnClose
 			// 
-			this->btnClose->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->btnClose->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->btnClose->Location = System::Drawing::Point(779, 529);
+			this->btnClose->Location = System::Drawing::Point(778, 608);
 			this->btnClose->Name = L"btnClose";
-			this->btnClose->Size = System::Drawing::Size(125, 43);
+			this->btnClose->Size = System::Drawing::Size(120, 40);
 			this->btnClose->TabIndex = 11;
 			this->btnClose->Text = L"Close";
 			this->btnClose->UseVisualStyleBackColor = true;
@@ -351,7 +353,7 @@ namespace UARMS {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(932, 633);
+			this->ClientSize = System::Drawing::Size(930, 672);
 			this->Controls->Add(this->btnClose);
 			this->Controls->Add(this->dgvStanding);
 			this->Controls->Add(this->btnShowReport);
@@ -379,49 +381,49 @@ namespace UARMS {
 		try { ShowReport(); }
 		catch (Exception^ ex) { ShowError(ex); }
 	}
-private: System::Void btnCalculate_Click(System::Object^ sender, System::EventArgs^ e) {
-	String^ studentId = SelectedStudentId();
-	if (studentId->Length == 0 || cboSemester->SelectedValue == nullptr) {
-		MessageBox::Show("Choose a student and a semester.");
-		return;
-	}
-	int semesterId = Convert::ToInt32(cboSemester->SelectedValue);
-	try {
-		StandingRules rules = LoadStandingRules();
-		bool save = currentUser->IsAdmin();   // only admin staff record official standing
-		String^ summary = CalculateFor(studentId, semesterId, SemesterStart(semesterId), rules, save);
-		if (summary == nullptr) {
-			txtResult->Text = "No graded courses for this student in the selected semester.";
+	private: System::Void btnCalculate_Click(System::Object^ sender, System::EventArgs^ e) {
+		String^ studentId = SelectedStudentId();
+		if (studentId->Length == 0 || cboSemester->SelectedValue == nullptr) {
+			MessageBox::Show("Choose a student and a semester.");
 			return;
 		}
-		txtResult->Text = summary + (save ? gcnew String("\r\nSaved.") : gcnew String("\r\n(Preview only - admin staff record official standing.)"));
-		ShowReport();
-	}
-	catch (Exception^ ex) { ShowError(ex); }
-}
-private: System::Void btnCalculateAll_Click(System::Object^ sender, System::EventArgs^ e) {
-	if (cboSemester->SelectedValue == nullptr) return;
-	int semesterId = Convert::ToInt32(cboSemester->SelectedValue);
-	try {
-		StandingRules rules = LoadStandingRules();
-		DateTime start = SemesterStart(semesterId);
-		MySqlCommand^ cmd = gcnew MySqlCommand(
-			"SELECT DISTINCT r.studentId FROM registration r "
-			"JOIN course_offering o ON o.offeringId = r.offeringId "
-			"JOIN grade g ON g.registrationId = r.registrationId "
-			"WHERE o.semesterId = @sem AND r.status <> 'DROPPED'");
-		cmd->Parameters->AddWithValue("@sem", semesterId);
-		int count = 0;
-		for each (DataRow ^ row in Db::GetTable(cmd)->Rows) {
-			if (CalculateFor(row["studentId"]->ToString(), semesterId, start, rules, true) != nullptr) count++;
+		int semesterId = Convert::ToInt32(cboSemester->SelectedValue);
+		try {
+			StandingRules rules = LoadStandingRules();
+			bool save = currentUser->IsAdmin();   // only admin staff record official standing
+			String^ summary = CalculateFor(studentId, semesterId, SemesterStart(semesterId), rules, save);
+			if (summary == nullptr) {
+				txtResult->Text = "No graded courses for this student in the selected semester.";
+				return;
+			}
+			txtResult->Text = summary + (save ? gcnew String("\r\nSaved.") : gcnew String("\r\n(Preview only - admin staff record official standing.)"));
+			ShowReport();
 		}
-		txtResult->Text = String::Format("Standing calculated and saved for {0} student(s).", count);
-		ShowReport();
+		catch (Exception^ ex) { ShowError(ex); }
 	}
-	catch (Exception^ ex) { ShowError(ex); }
-}
-private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
-	this->Close();
-}
-};
+	private: System::Void btnCalculateAll_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (cboSemester->SelectedValue == nullptr) return;
+		int semesterId = Convert::ToInt32(cboSemester->SelectedValue);
+		try {
+			StandingRules rules = LoadStandingRules();
+			DateTime start = SemesterStart(semesterId);
+			MySqlCommand^ cmd = gcnew MySqlCommand(
+				"SELECT DISTINCT r.studentId FROM registration r "
+				"JOIN course_offering o ON o.offeringId = r.offeringId "
+				"JOIN grade g ON g.registrationId = r.registrationId "
+				"WHERE o.semesterId = @sem AND r.status <> 'DROPPED'");
+			cmd->Parameters->AddWithValue("@sem", semesterId);
+			int count = 0;
+			for each (DataRow ^ row in Db::GetTable(cmd)->Rows) {
+				if (CalculateFor(row["studentId"]->ToString(), semesterId, start, rules, true) != nullptr) count++;
+			}
+			txtResult->Text = String::Format("Standing calculated and saved for {0} student(s).", count);
+			ShowReport();
+		}
+		catch (Exception^ ex) { ShowError(ex); }
+	}
+	private: System::Void btnClose_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->Close();
+	}
+	};
 }
