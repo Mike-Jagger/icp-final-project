@@ -1,10 +1,8 @@
 # UARMS – University Academic Record Management System
 
-CS313 Intermediate Computer Programming – Final Project (Group of 3)
+CS313 Intermediate Computer Programming – Final Project (Group of 11)
 
-UARMS is a Windows desktop application written in **C++/CLI (Windows Forms)** in Visual Studio 2022, backed by a **MySQL** database served through **XAMPP**. It manages students, faculty, admin staff, departments, programmes, courses, course registration, grades, fees and financial clearance, and produces transcripts, academic-standing reports and a graduating list.
-
-**Video demo:** _paste the YouTube / Google Drive link here_
+UARMS is a Windows desktop application written in **C++/CLI (Windows Forms)** in Visual Studio 2026, backed by a **MySQL** database served through **XAMPP**. It manages students, faculty, admin staff, departments, programmes, courses, course registration, grades, fees and financial clearance, and produces transcripts, academic-standing reports and a graduating list.
 
 ---
 
@@ -156,17 +154,17 @@ C:\xampp\mysql\bin\mysql.exe -u root < data\uarms_backup.sql
 
 ## Team
 
-| Member            | Area                                                                                 |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| Member 1 – _name_ | System design, UML diagrams, core entity classes                                     |
-| Member 2 – _name_ | Courses, semesters, registration, grades, menus and integration                      |
-| Member 3 – _name_ | MySQL database, CRUD, fees and clearance, GPA/standing, transcripts, graduating list |
+| Member                                     | Area                                                                                 |
+| ------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Member 1 – Janice Nutifafa Middleton-Dogbe | System design, UML diagrams, core entity classes                                     |
+| Member 2 – Kingsley Nahyi                  | Courses, semesters, registration, grades, menus and integration                      |
+| Member 3 – Gerard Ledoux Mendjemo Ngangom  | MySQL database, CRUD, fees and clearance, GPA/standing, transcripts, graduating list |
 
 ## Trying the System Setup forms
 
 Log in as admin and open **System Setup**:
 
-1. **Students → Add:** e.g. Kofi Adjei, ID `ASH1005`, programme BSc Computer Science, password `student123`. He can then log in as `kofi.adjei@uarms.edu`.
+1. **Students -> Add:** e.g. Kofi Adjei, ID `ASH1005`, programme BSc Computer Science, password `student123`. He can then log in as `kofi.adjei@uarms.edu`.
 2. **Courses:** click **CS111** and press **Delete**. MySQL refuses because students are registered (foreign key `ON DELETE RESTRICT`), and the app explains why and suggests unticking **Active** instead.
 3. **Course Offerings:** add a course to the current semester so students can register for it.
 
