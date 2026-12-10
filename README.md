@@ -12,7 +12,7 @@ UARMS is a Windows desktop application written in **C++/CLI (Windows Forms)** in
 2. **Create the database.** Open `http://localhost/phpmyadmin`, click the **SQL** tab, paste the contents of `data/uarms_database.sql`, and click **Go**.
    This creates the `uarms` database with all tables, keys, the `v_fee_status` view and demo data. It drops any existing `uarms` database first.
 3. **Open the solution.** In Visual Studio 2022, open `UARMS/UARMS.slnx`.
-4. **Check the MySQL reference.** Under the project's **References**, `MySql.Data` must be present. If it shows a warning, use **Add Reference → Browse** and pick `MySql.Data.dll` (from `mysql-for-visualstudio-2.0.5-noinstall/v461`).
+4. **Check the MySQL reference.** Under the project's **References**, `MySql.Data` must be present. If it shows a warning, use **Add Reference → Browse** and pick `MySql.Data.dll` (from `mysql-for-visualstudio-2.0.5-noinstall/v461` or from ./references/mysql.data.dll in this repo).
 5. **Check the connection string** in `UARMS/UARMS/Db.h` (default: `localhost`, port `3306`, user `root`, empty password, database `uarms`). Change it only if your MySQL setup is different.
 6. Select **Debug | x64** and press **F5**.
 
